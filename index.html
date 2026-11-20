@@ -248,7 +248,7 @@ ul.clean li{margin:4px 0}
 .empty{color:var(--muted);text-align:center;padding:28px 10px}
 
 /* ---------- upcoming ---------- */
-.ev{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;margin-bottom:8px;background:var(--bg2);border:1px solid var(--line)}
+.ev{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:12px;margin-bottom:8px;background:var(--bg2);border:1px solid var(--line)}
 .ev .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem;flex:none;background:color-mix(in srgb,var(--c) 18%,transparent)}
 .ev .body{flex:1;min-width:0}
 .ev .body b{display:block;font-weight:600}
@@ -258,6 +258,85 @@ ul.clean li{margin:4px 0}
 .ev.t-exam .count{color:var(--danger)}
 .ev.soon .count{color:var(--warn)}
 .ev.past{opacity:.4}
+
+/* ---------- collapsible details & completed tasks ---------- */
+.ev-details{margin-top:6px;font-size:.78rem}
+.ev-details summary,
+.completed-tasks-box > summary{
+  list-style:none;
+  display:inline-flex;
+  align-items:center;
+  gap:.45ch;
+  cursor:pointer;
+  color:var(--text-sec);
+  font-weight:600;
+  user-select:none;
+}
+.ev-details summary:hover,
+.completed-tasks-box > summary:hover{color:var(--text)}
+.ev-details summary::-webkit-details-marker,
+.completed-tasks-box > summary::-webkit-details-marker{display:none}
+.ev-details summary::before,
+.completed-tasks-box > summary::before{
+  content:"";
+  inline-size:1em;
+  block-size:1em;
+  flex-shrink:0;
+  background-color:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M3.2 5.7a.75.75 0 0 1 1.06-.05L8 9.16l3.74-3.51a.75.75 0 1 1 1.02 1.1l-4.25 4a.75.75 0 0 1-1.02 0l-4.25-4a.75.75 0 0 1-.04-1.05Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M3.2 5.7a.75.75 0 0 1 1.06-.05L8 9.16l3.74-3.51a.75.75 0 1 1 1.02 1.1l-4.25 4a.75.75 0 0 1-1.02 0l-4.25-4a.75.75 0 0 1-.04-1.05Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate:-90deg;
+}
+.ev-details summary:dir(rtl)::before,
+.completed-tasks-box > summary:dir(rtl)::before{rotate:90deg}
+.ev-details[open] > summary::before,
+.completed-tasks-box[open] > summary::before{rotate:0deg}
+@media (prefers-reduced-motion: no-preference){
+  .ev-details summary::before,
+  .completed-tasks-box > summary::before{transition:rotate .2s}
+}
+.ev-details::details-content,
+.completed-tasks-box::details-content{
+  interpolate-size:allow-keywords;
+  overflow:clip;
+  contain:layout;
+}
+.ev-details:not([open])::details-content,
+.completed-tasks-box:not([open])::details-content{block-size:0}
+@media (prefers-reduced-motion: no-preference){
+  .ev-details::details-content,
+  .completed-tasks-box::details-content{
+    transition:block-size,content-visibility,display;
+    transition-duration:.25s;
+    transition-timing-function:ease-in-out;
+    transition-behavior:allow-discrete;
+  }
+}
+.ev-desc-body{
+  margin-top:6px;
+  padding:8px 10px;
+  border-radius:8px;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--text-sec);
+  font-size:.78rem;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.task-item .ev-desc-body{background:var(--bg2)}
+.ev-desc-body a{color:var(--am);text-decoration:underline}
+.completed-tasks-box{
+  margin-top:10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--bg2);
+  padding:8px 10px;
+}
+.completed-tasks-box > summary{font-size:.82rem;padding:4px 2px}
+.completed-tasks-list{margin-top:8px;display:flex;flex-direction:column}
+.t-urg{font-size:.66rem;padding:1px 7px;border-radius:999px;font-weight:700}
+.t-urg.today{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-border)}
+.t-urg.overdue{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger-border)}
 
 /* ---------- course mini cards ---------- */
 .mini{cursor:pointer;transition:.18s;border-top:3px solid var(--c);position:relative;overflow:hidden}
@@ -1290,7 +1369,7 @@ body, header, .card, .today-item, .ev, .stat, .blk, details.sec, details.sec>sum
     <div style="background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.85rem;display:flex;flex-direction:column;gap:8px">
       <div style="display:flex;justify-content:space-between">
         <span class="muted">אירועים מסונכרנים:</span>
-        <b id="modalMoodleCount">8 אירועים פעילים (מטלות ובחנים)</b>
+        <b id="modalMoodleCount">טוען אירועי Moodle...</b>
       </div>
       <div style="display:flex;justify-content:space-between">
         <span class="muted">בדיקה אוטומטית:</span>
@@ -1387,9 +1466,9 @@ const COURSES = {
       'מי שהגיע עם פחות מ־5 יח״ל מתמטיקה יצטרך לעבוד קשה יותר.'
     ],
     attention:[
-      'בוחן האמצע (4.12.2026) הוא <b>נוכחות חובה</b> ו<b>אינו מגן</b> — 20% מהציון בכל מקרה.',
-      'חובת הגשה של <b>10 מתוך 13</b> גיליונות תרגילי בית. פחות מ־10 = <b>לא תורשו לגשת לבחינה</b>.',
-      'תרגיל נספר רק אם נפתרו בו <b>לפחות 5 שאלות</b> והוגש בזמן. התרגילים <b>בכתב יד בלבד</b> (לא מוקלד).',
+      'בוחן האמצע (מתוכנן ל־04.12.2026) הוא <b>נוכחות חובה</b> ו<b>אינו מגן</b> — 20% מהציון בכל מקרה. ב־17.11 נסגר סקר במודל לגבי דחייה אפשרית ל־18.12 — <b>יש לוודא את המועד הסופי במודל</b>.',
+      'מועד הגשת תרגילי הבית הוא מדי יום <b>חמישי בשעה 21:00</b>. חובת הגשה של <b>10 מתוך 13</b> גיליונות. פחות מ־10 = <b>לא תורשו לגשת לבחינה</b>.',
+      'תרגיל נספר רק אם נפתרו בו <b>לפחות 5 שאלות</b> והוגש בזמן. התרגילים <b>בכתב יד בלבד</b> (לא מוקלד). לשאלות מנהלתיות או איחור מוצדק של כמה שעות — לפנות לבני רדון (<a href="mailto:benny.radon@mail.huji.ac.il">benny.radon@mail.huji.ac.il</a>).',
       'לאחר הבוחן והמבחן ייתכן שתיקראו <b>להסביר את הפתרון שלכם בפני המרצה</b>.',
       'אין מועדי ב׳ לבחנים. אי־הגעה לבוחן — בקשה למועד מיוחד דרך מזכירות החוג (האישור בידי הפקולטה בלבד, לא המרצה).',
       'יש לציין יחידות בכל תוצאה מספרית סופית (מערכת SI / MKS) ולבדוק יחידות לאורך הפיתוח.',
@@ -1398,6 +1477,7 @@ const COURSES = {
     tips:[
       'הגיעו לסדנה הפעילה (83002) אחרי שניסיתם את תרגילי הבית — אבל גם אם לא, תגיעו! היא מחליפה את שעות הקבלה לגבי פתרון תרגילים.',
       'הירשמו לסדנה מראש (כדי לשמור על קבוצות קטנות); אחרי הרישום אפשר להגיע לכל קבוצה.',
+      'לשאלות מנהלתיות על התרגילים (טעות בתרגיל/פתרון, ניסוח או איחור מוצדק של כמה שעות) — פנו לבני רדון במייל <a href="mailto:benny.radon@mail.huji.ac.il">benny.radon@mail.huji.ac.il</a>.',
       'בהרצאות — החליטו על שיטת רישום שמתאימה לכם (מלא / נקודות / רק הקשבה) ותהיו עקביים.',
       'עקבו אחרי שלושת המקורות העיקריים (ר׳ ספרות) — רוב הקורס נשען עליהם.',
       'שאלות על ההרצאה — יום ג׳ מיד אחרי ההרצאה. על התרגול — בתיאום עם המתרגלים.'
@@ -1411,6 +1491,7 @@ const COURSES = {
     ],
     staff:[
       ['מרצה','ד״ר רועי שילה','roy.shiloh@mail.huji.ac.il'],
+      ['רכז תרגילי בית (מנהלות ואיחורים)','בני רדון','benny.radon@mail.huji.ac.il'],
       ['מתרגל','מר עומר שוסיוב','omer.shoseyov@mail.huji.ac.il'],
       ['מתרגל','מר אורי נפש','ori.nefesh@mail.huji.ac.il'],
       ['מתרגל','מר מתן בלאו','matan.blau@mail.huji.ac.il'],
@@ -1448,7 +1529,7 @@ const COURSES = {
     attention:[
       '<b>אין הגשה באיחור משום סיבה</b> — כולל נפילת אינטרנט. בקשות לא ייענו כלל. הגישו מבעוד מועד.',
       'אחרי סגירת ההגשה אי אפשר להחליף קובץ שגוי/פגום. ודאו שהגשתם את הקובץ הנכון, בקורס הנכון, בתיבה הנכונה.',
-      'פורמט הגשה: מוקלד או כתב יד קריא על דפי A4, סרוק ברור, שאלות לפי הסדר, <b>PDF עד 20MB</b>. תרגיל לא קריא לא נבדק!',
+      'פורמט הגשה: מוקלד או כתב יד קריא על דפי A4, סרוק ברור, שאלות לפי הסדר, <b>PDF עד 10MB</b> (לפי תיבות ההגשה במודל). תרגיל לא קריא לא נבדק!',
       'כותרת: שם הקורס ומספר התרגיל באותיות גדולות. <b>אסור לכתוב שם או ת״ז</b> על הפתרון.',
       'בחנים: <b>אין דחיות ואין מועד ב׳</b>. בוחן שלא הוגש = 0. נלקחים 3 הטובים מתוך 4.',
       'עבודה עצמאית: מותר להתייעץ, אסור לנסח במשותף. העלאת פתרון לרשת לפני המועד = שותפות להעתקה.',
@@ -1471,6 +1552,7 @@ const COURSES = {
     ],
     staff:[
       ['מרצה','ד״ר אורי רוזנשטיין','—'],
+      ['מרצה (קבוצה מקבילה — א׳/ג׳)','פרופ׳ מרק בל','הרצאות יום א׳ 10:00 ויום ג׳ 12:00'],
       ['רכזת הקורס','יעל ויא דורמבוס','yael.via@mail.huji.ac.il'],
       ['רכז תרגול פעיל','אלעד פרוינדליך','elad.freundlich@mail.huji.ac.il']
     ],
@@ -1483,6 +1565,7 @@ Quiz     = avg of best (3 − exemptions) quiz grades   (4 quizzes planned)
 TP       = avg of best (8 − exemptions) active-practice grades
 Attendance = 100 if ≥75% of lectures, else 0`,
     extra:[
+      'חופשת חנוכה (06.12–12.12): לפי לוח הנוכחות במודל אין הרצאות בשבוע זה; חוזרים ב־13.12.',
       'שאלות על נהלים שאין להן תשובה במסמך — <b>רק</b> לרכזת הקורס. פניות לאנשי סגל אחרים לא ייענו.',
       'מעבר בין קבוצות תרגול פעיל — דרך רישומנט בתקופת השינויים, או בתיאום עם הרכז. הגעה חד־פעמית לקבוצה אחרת — רק בתיאום מראש עם המדריך.',
       'ייתכן בוחן מסכם חמישי לאחר סיום הקורס לשיפור ציון (הרכב ציון הבחנים לא ישתנה).',
@@ -1498,7 +1581,7 @@ Attendance = 100 if ≥75% of lectures, else 0`,
     grading:[],
     gradeSummary:'הרכב הציון לא צוין בחומר — לבדוק ב"דף המידע" במודל',
     eligibility:'מבדקים ובחנים מקוונים כמעט כל שבוע',
-    description:`קורס החדו״א/מתמטיקה השימושית של הסמסטר — מכסה גם פונקציות של משתנה יחיד וגם של כמה משתנים, וקטורים, מספרים מרוכבים, טיילור ואינטגרלים. הקורס מתנהל עם חוברת הרצאות מחולקת לפרקים (עמודים 1-1, 1-2...), ומלווה ב<b>מבדק שבועי</b> על חומר השבוע ו<b>בוחן</b> על פרקים — שניהם מקוונים עם מועד סגירה ב־23:00.`,
+    description:`קורס החדו״א/מתמטיקה השימושית של הסמסטר — מכסה גם פונקציות של משתנה יחיד וגם של כמה משתנים, וקטורים, מספרים מרוכבים, טיילור ואינטגרלים. הקורס מתנהל עם חוברת הרצאות מחולקת לפרקים (עמודים 1-1, 1-2...), ומלווה ב<b>מבדק שבועי</b> (עד 3 ניסיונות) ו<b>בוחן</b> שבועי על פרקים (הורדת דף שאלות אישי והעלאת PDF סרוק בכתב יד) — שניהם נסגרים במודל ב־23:59.`,
     goals:[
       'לספק את הכלים המתמטיים שנדרשים במקביל בקורסי הפיזיקה וההנדסה (בפרט מכניקה).',
       'שליטה בנגזרות, אינטגרלים, טורי טיילור ומספרים מרוכבים ברמה יישומית.',
@@ -1527,9 +1610,9 @@ Attendance = 100 if ≥75% of lectures, else 0`,
       ['2','18–22.10','1-6 עד 2-1 · 2-1 עד 2-9','בוחן 1 (פרק 0) — 25.10 · מבדק 2 — 28.10'],
       ['3','25–29.10','2-10 עד 3-3, שורשים · 3-4 עד סוף 3','בוחן 2 (שבוע 1) — 1.11 · מבדק 3 — 3.11'],
       ['4','1–5.11','4-1 עד 4-3 · 4-4 עד 4-6','בוחן 3 — 8.11 · מבדק 4 — 10.11'],
-      ['5','8–12.11','5-1 עד 5-5 · 5-5 עד סוף 5','בוחן 4 — 15.11 · מבדק 5 — 17.11'],
-      ['6','15–19.11','6-1 עד 6-5 · 6-6,7','בוחן 5 — 22.11 · בוחן מעבר 1 בתרגול'],
-      ['7','22–26.11','סוף 6, 7-1,2 · שיעור חזרה','מבדק 6 — 24.11 · בוחן 6 (פרקים 5,6) — 3.12'],
+      ['5','8–12.11','5-1 עד 5-5 · 5-5 עד סוף 5','בוחן 4 (עמ׳ 2-10 עד סוף 3) — 15.11 · מבדק 5 (פרק 5) — נדחה ל־19.11'],
+      ['6','15–19.11','6-1 עד 6-5 · 6-6,7','בוחן 5 (פרק 4) — 22.11 · בוחן מעבר 1 בתרגול (18.11)'],
+      ['7','22–26.11','סוף 6, 7-1,2 · שיעור חזרה','מבדק 6 (פרק 6) — נדחה ל־26.11 · בוחן 6 (פרקים 5,6) — 3.12'],
       ['8','29.11–3.12','מבחן אמצע · 7-3 עד 7-8','🔴 מבחן אמצע — 30.11'],
       ['9','13–17.12','7-9 עד 7-11 · פרק 8 בלי PV','בוחן 7 (פרק 7) — 21.12'],
       ['10','20–24.12','9-1 עד 10-3 · 10-4 עד 10-7','מבדק 7 (שבועות 7–9) — 22.12 · בוחן 8 (פרקים 8,9) — 3.1'],
@@ -1543,13 +1626,14 @@ Attendance = 100 if ≥75% of lectures, else 0`,
       'הקורס משמש כבסיס מתמטי לקורס המכניקה שרץ במקביל — פערים כאן יפגעו גם שם (טיילור, מרוכבים, מד״ר, נגזרות חלקיות).'
     ],
     attention:[
-      'המבדקים והבחנים <b>נסגרים ב־23:00</b> בתאריך שבלוח (למשל: מבדק 1 עד 20.10.26 23:00, בוחן 1 על פרק 0 עד 25.10.26 23:00).',
+      'המבדקים והבחנים <b>נסגרים במודל ב־23:59</b> (עד 3 ניסיונות במבדק; בבחנים יש להוריד דף שאלות אישי, לכתוב פתרון מלא בכתב יד, לסרוק ל־PDF וללחוץ "להגיש").',
       '<b>מבחן אמצע: 30.11.26</b> (שבוע 8, שיעור חזרה ב־29.11 ו־26.11).',
       'שני "בחני מעבר" מתקיימים <b>בתרגול</b> — בשבוע 6 ובשבוע 11. אל תפספסו את התרגול בשבועות האלה!',
       'הפסקה בין שבוע 8 (עד 3.12) לשבוע 9 (מתחיל 13.12) — חנוכה. נצלו אותה לחזרה.',
       'אתם בקבוצה של <b>רות</b> (80114-1-02): ב׳ 8–10, ה׳ 8–9, ה׳ 12–14. הלוח כפוף לשינויים.'
     ],
     tips:[
+      'במבדקים המקוונים יש עד 3 ניסיונות; אם שאלה נחתכת, שנו זום בדפדפן.',
       'שבוע 1: החומר בהרצאות הוא עמודים 1-1 עד 1-5 בחוברת; התרגול — על פרק 0.',
       'שיעורי בית (לא להגשה) לשבוע 1 — שאלות: 1, 2, 4אב, 8, 11, 13, 14, 16, 18, 21אג, 23, 25, 27, 29 מפרק 1.',
       'תרגילים מתאימים לשבוע 1: 1, 2, 3, 4אב, 6, 8, 9, 11, 13, 14, 16, 18, 21אג, 22אג, 23, 24, 25, 26, 27, 28, 29, 30, 36 (פרק 1).',
@@ -1600,6 +1684,8 @@ Attendance = 100 if ≥75% of lectures, else 0`,
       'מילואים/מחלה: יום דחייה על כל יום (עם טופס 3010/צו או אישור מחלה). אין פטורים/דחיות למפרע. אין דחיות לקוויזים.'
     ],
     tips:[
+      'מומלץ לפתור כל שאלה בסביבת הפיתוח <b>Spyder</b> או <b>IDLE</b> ורק אז להעתיק את הפתרון לקוויז במודל.',
+      'בקוויזים עם קוד — העבירו את המודל למצב תצוגה <b>באנגלית</b> כדי ששורות קוד לא יתהפכו (RTL).',
       'התחילו לעבוד על התרגילים <b>מוקדם</b> — תרגיל חדש נפתח בד״כ ביום א׳ או ב׳ בבוקר.',
       'הפורום נבדק פעם ביום־יומיים: שאלו מוקדם, לא ביום ההגשה. בדקו קודם שהשאלה לא נשאלה.',
       'אפשר להגיע לכל שעת תרגול/מעבדה בשנתון, גם אם לא רשומים אליה — המרצה זמין שם לשאלות על התרגיל.',
@@ -1621,6 +1707,7 @@ final_g  = fg·0.95 + magen_q·0.05      (only if ≥75% of quizzes passed)
 exeg = average of best (n−1) homework grades
 Pass requires ≥60 in BOTH the exam and the homework average`,
     extra:[
+      '<b>מילואים (טופס 3010):</b> תיבת ההגשה במודל פתוחה עד <b>27.03.2027</b> — יש להעלות לשם גם אם כבר שלחתם במייל.',
       '<b>פנייה במייל</b> (בעיות אישיות בלבד) — מהמייל האוניברסיטאי, וכוללת: מספר קורס 76639, נושא עד 5 מילים, שם מלא + ת״ז, תיאור הפנייה.',
       'המבחן הסופי — בקמפוס, בחוות המחשבים בשפרינצק, ממוחשב ב־Moodle Exam, ציון מספרי.'
     ]
@@ -1804,17 +1891,18 @@ const BASE_EVENTS = [
   {d:'2026-11-18',time:'13:00',c:'am',type:'quiz',t:'בוחן מעבר 1 — בתרגול מת״פ (פלדמן ב׳)',i:'🧪'},
   {d:'2026-11-25',time:'18:00',c:'la',type:'quiz',t:'בוחן 3 — אלגברה ליניארית',i:'✏️'},
   {d:'2026-11-30',c:'am',type:'exam',t:'מבחן אמצע — מתמטיקה שימושית',i:'🔴'},
-  {d:'2026-12-04',c:'mech',type:'exam',t:'בוחן אמצע מכניקה — 20%, נוכחות חובה, פרקים 1–5',i:'🔴'},
+  {d:'2026-12-04',c:'mech',type:'exam',t:'בוחן אמצע מכניקה — 20%, נוכחות חובה, פרקים 1–5 (נבדק סקר לדחייה ל־18.12 — לוודא במודל)',i:'🔴'},
+  {d:'2026-12-06',c:'gen',type:'milestone',t:'חופשת חנוכה — אין הרצאות (06–12.12, חוזרים ב־13.12)',i:'🕎'},
   {d:'2026-12-16',time:'18:00',c:'la',type:'quiz',t:'בוחן 4 — אלגברה ליניארית',i:'✏️'},
   {d:'2026-12-30',time:'13:00',c:'am',type:'quiz',t:'בוחן מעבר 2 — בתרגול מת״פ (פלדמן ב׳)',i:'🧪'},
   {d:'2027-01-15',c:'gen',type:'milestone',t:'סיום סמסטר א׳ תשפ״ז',i:'🏁'},
   {d:'2027-02-15',c:'mech',type:'exam',t:'בחינה סופית מכניקה — 80%, דגש על פרקים 6–10',i:'🔴'}
 ];
 const RECURRING = [
-  {c:'la',t:'תרגיל בית שבועי — הגשה במודל (המועד בתיבת ההגשה). אין איחורים!'},
-  {c:'cs',t:'תרגיל בית שבועי — נפתח בד״כ בא׳/ב׳ בבוקר. + קוויזים לתרגול'},
-  {c:'mech',t:'גיליון תרגילים (13 בסה״כ, חובה 10) — בכתב יד, לפחות 5 שאלות'},
-  {c:'am',t:'שיעורי בית שבועיים (לא להגשה) + מבדק ובוחן מקוונים עד 23:00'}
+  {c:'la',t:'תרגיל בית שבועי — הגשה בימי א׳ ב־23:00 במודל (PDF עד 10MB, ללא שם/ת״ז). אין איחורים!'},
+  {c:'cs',t:'תרגיל בית שבועי — נפתח בד״כ בא׳/ב׳ בבוקר, הגשה בד״כ בימי ה׳ ב־23:58 (+ קוויזים, גם בשלישי)'},
+  {c:'mech',t:'גיליון תרגילים (13 בסה״כ, חובה 10) — הגשה בימי ה׳ ב־21:00 בכתב יד, לפחות 5 שאלות'},
+  {c:'am',t:'שיעורי בית שבועיים (לא להגשה) + מבדק ובוחן מקוונים עד 23:59'}
 ];
 const TBA = [
   {c:'cs',t:'בוחן אמצע (מגן 7%, Moodle Exam, אין מועד ב׳) — מועד יפורסם'},
@@ -1823,30 +1911,191 @@ const TBA = [
   {c:'am',t:'בחינה סופית — מועד יפורסם'}
 ];
 
+function formatMoodleTitle(raw) {
+  let s = String(raw || '').trim();
+  s = s.replace(/^יש להגיש את\s*['"]?/, '');
+  s = s.replace(/\s+closes$/i, '');
+  s = s.replace(/\s+is due$/i, '');
+  s = s.replace(/\s+opens$/i, '');
+  s = s.replace(/\s+נסגרת$/, '');
+  s = s.replace(/\s+נסגר$/, '');
+  s = s.replace(/\s+נפתחת$/, '');
+  s = s.replace(/\s+נפתח$/, '');
+  s = s.replace(/['"]?\s*$/, '');
+  s = s.replace(/^תאריך הגשה\s*/, '');
+  s = s.replace(/^הגשה\s+/, '');
+  s = s.replace(/^נפתח ב\s+/, '');
+  s = s.replace(/\s*[-–]\s*תיבת הגשה$/, '');
+  return s.trim();
+}
+
+function classifyMoodleText(textL) {
+  if (['שאלת־סקר', 'שאלת-סקר', 'סקר', 'הצבעה', 'שעת קבלה'].some(k => textL.includes(k))) {
+    return ['poll', '🗳️'];
+  }
+  if (['מבחן', 'בחינה', 'בחינת', 'מועד א', 'מועד ב'].some(k => textL.includes(k))) {
+    return ['exam', '🔴'];
+  }
+  if (textL.includes('מבדק')) {
+    return ['check', '📝'];
+  }
+  if (textL.includes('תרגיל בית') || /תרגיל\s*\d/.test(textL) || textL.includes('תיבת הגשה')) {
+    return ['assignment', '📋'];
+  }
+  if (['בוחן', 'quiz', 'קוויז'].some(k => textL.includes(k))) {
+    return ['quiz', '✏️'];
+  }
+  if (['הגשה', 'להגיש', 'יש להגיש', 'תאריך הגשה', 'due', 'is due'].some(k => textL.includes(k))) {
+    return ['assignment', '📋'];
+  }
+  if (['נוכחות', 'הרצאה', 'תרגול'].some(k => textL.includes(k))) {
+    return ['lecture', '🎓'];
+  }
+  return null;
+}
+
+function detectMoodleTypeAndIcon(summary, desc) {
+  const summaryL = String(summary || '').toLowerCase();
+  const descL = String(desc || '').toLowerCase();
+  if (descL.includes('כאן ניתן לראות את הבוחן') || descL.includes('הבוחן נבדק בהתאם למחוון')) {
+    return ['milestone', '📊'];
+  }
+  if (summaryL.includes('טפסי 3010') || summaryL.includes('מילואימניקים')) {
+    return ['milestone', '📌'];
+  }
+  return classifyMoodleText(summaryL) || classifyMoodleText(descL) || ['milestone', '📌'];
+}
+
+function mergeMoodleDesc(existingDesc, extraDesc) {
+  const d1 = String(existingDesc || '').trim();
+  const d2 = String(extraDesc || '').trim();
+  if (!d2) return d1;
+  if (!d1) return d2;
+  if (d1.includes(d2)) return d1;
+  if (d2.includes(d1)) return d2;
+  return d2.length < d1.length ? `${d2}\n\n${d1}` : `${d1}\n\n${d2}`;
+}
+
+function normalizeMoodleEvent(ev) {
+  const title0 = formatMoodleTitle(ev.t);
+  const desc = String(ev.desc || '');
+  const [evType, icon] = detectMoodleTypeAndIcon(title0, desc);
+  const title = (evType === 'milestone' && icon === '📊' && !title0.includes('ציונים ומשוב'))
+    ? `${title0} — ציונים ומשוב`
+    : title0;
+  const timestamp = ev.timestamp || (ev.d ? new Date(ev.d + 'T' + (ev.time || '09:00')).getTime() : 0);
+  return { ...ev, t: title, type: evType, i: icon, desc, isMoodle: true, timestamp };
+}
+
+function dedupeMoodleEvents(list) {
+  const deduped = [];
+  const seenIdx = new Map();
+  for (const e of (list || [])) {
+    if (!e || !e.t || e.t.includes('נוכחות') || e.type === 'lecture') continue;
+    const key = `${e.c}_${e.d}_${e.t}`;
+    if (seenIdx.has(key)) {
+      const kept = deduped[seenIdx.get(key)];
+      kept.desc = mergeMoodleDesc(kept.desc, e.desc);
+      if (!kept.open_d && e.open_d) {
+        kept.open_d = e.open_d;
+        kept.open_time = e.open_time;
+      }
+      continue;
+    }
+    seenIdx.set(key, deduped.length);
+    deduped.push(e);
+  }
+  deduped.sort((a, b) => (a.d || '').localeCompare(b.d || '') || (a.time || '').localeCompare(b.time || ''));
+  return deduped;
+}
+
+function mergeMoodleEvents(baseList, incomingList) {
+  const byId = new Map();
+  const addItem = (raw, preferIncoming) => {
+    if (!raw || typeof raw !== 'object' || !raw.id) return;
+    const norm = normalizeMoodleEvent(raw);
+    if (norm.t.includes('נוכחות') || norm.type === 'lecture') return;
+    const prev = byId.get(norm.id);
+    if (prev) {
+      if (preferIncoming) {
+        norm.desc = mergeMoodleDesc(norm.desc, prev.desc);
+        if (!norm.open_d && prev.open_d) {
+          norm.open_d = prev.open_d;
+          norm.open_time = prev.open_time;
+        }
+        byId.set(norm.id, norm);
+      } else {
+        prev.desc = mergeMoodleDesc(prev.desc, norm.desc);
+        if (!prev.open_d && norm.open_d) {
+          prev.open_d = norm.open_d;
+          prev.open_time = norm.open_time;
+        }
+      }
+    } else {
+      byId.set(norm.id, norm);
+    }
+  };
+  for (const e of (baseList || [])) addItem(e, false);
+  for (const e of (incomingList || [])) addItem(e, true);
+  return dedupeMoodleEvents(Array.from(byId.values()));
+}
+
 const DEFAULT_MOODLE_EVENTS = [
-  {id:"30811@moodle.huji.ac.il/2026-27",c:"am",t:"מבדק 1 על שבוע 1",d:"2026-10-20",time:"23:59",end_d:"2026-10-20",end_time:"23:59",type:"quiz",i:"✏️",desc:"המבדק על החומר של שבוע 1 - פרק 1, עמודים 1-1 עד 1-5 של חומר הקורס.\nבכל שאלה, צריך לציין את כל האפשריות הנכונות.",categories:"80114-מתמטיקה שימושית (1)",isMoodle:true,timestamp:1792529940000},
-  {id:"20300@moodle.huji.ac.il/2026-27",c:"mech",t:"תרגיל בית 1",d:"2026-10-22",time:"14:00",end_d:"2026-10-22",end_time:"14:00",type:"assignment",i:"📋",desc:"נתקעתם בשאלה ולא הצלחתם להתקדם? קבוצות הסדנה פתוחות בפניכם; המדריכים שם בשביל לעזור לכם.",categories:"83312-מכניקה ויחסות פרטית לתלמידי הנדסה",isMoodle:true,timestamp:1792666800000},
-  {id:"34820@moodle.huji.ac.il/2026-27",c:"cs",t:"תרגיל 1",d:"2026-10-22",time:"23:58",end_d:"2026-10-22",end_time:"23:58",type:"assignment",i:"📋",desc:"",categories:"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית",isMoodle:true,timestamp:1792702680000},
-  {id:"34822@moodle.huji.ac.il/2026-27",c:"cs",t:"Quiz 1",d:"2026-10-22",time:"23:58",end_d:"2026-10-22",end_time:"23:58",type:"quiz",i:"✏️",desc:"Quiz for Lecture 1 - בקוויז זה יש לכם אפשרות של עד 2 ניסיונות להגשת הבוחן. ציון הקוויז הוא חלק מציון מגן.",categories:"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית",isMoodle:true,timestamp:1792702680000},
-  {id:"30850@moodle.huji.ac.il/2026-27",c:"am",t:"בוחן 1 על פרק 0",d:"2026-10-25",time:"23:59",end_d:"2026-10-25",end_time:"23:59",type:"quiz",i:"✏️",desc:"כדי לעשות את בוחן 1, צריך להכנס קודם ל\"בוחן 1 על פרק 0\" ולקבל דף שאלות.",categories:"80114-מתמטיקה שימושית (1)",isMoodle:true,timestamp:1792965540000},
-  {id:"34852@moodle.huji.ac.il/2026-27",c:"cs",t:"Quiz 2",d:"2026-10-29",time:"23:58",end_d:"2026-10-29",end_time:"23:58",open_d:"2026-10-18",open_time:"14:35",type:"quiz",i:"✏️",desc:"Quiz for Lecture 2 - בקוויז זה יש לכם אפשרות של עד 2 ניסיונות להגשת הבוחן. יש קנס על מענה שגוי.",categories:"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית",isMoodle:true,timestamp:1793311080000},
-  {id:"34901@moodle.huji.ac.il/2026-27",c:"cs",t:"תרגיל 2",d:"2026-10-29",time:"23:58",end_d:"2026-10-29",end_time:"23:58",open_d:"2026-10-18",open_time:"12:20",type:"assignment",i:"📋",desc:"הערות ורמזים: שאלה 2) להשתמש בפונקציה SPLIT על מחרוזות. שאלה 6) מומלץ להעזר בשיטות על מחרוזות.",categories:"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית",isMoodle:true,timestamp:1793311080000},
-  {id:"20327@moodle.huji.ac.il/2026-27",c:"mech",t:"סקר הבוחן הגדול",d:"2026-12-05",time:"23:59",end_d:"2026-12-05",end_time:"23:59",open_d:"2026-12-04",open_time:"12:00",type:"quiz",i:"✏️",desc:"נשמח שתענו על הסקר, כדי להבין את הרגשתכם הכללית לגביו. הסקר אנונימי.",categories:"83312-מכניקה ויחסות פרטית לתלמידי הנדסה",isMoodle:true,timestamp:1796507940000}
+  {"id":"30811@moodle.huji.ac.il/2026-27","c":"am","t":"מבדק 1 על שבוע 1","d":"2026-10-20","time":"23:59","end_d":"2026-10-20","end_time":"23:59","type":"check","i":"📝","desc":"המבדק על החומר של שבוע 1  - פרק 1, עמודים 1-1 עד 1-5 של חומר הקורס.\nבכל שאלה, צריך לציין את כל האפשריות הנכונות.\n \nשמו לב: 0 (סקלר) שונה מ-0 או 0 (וקטור).\n\nNote: If you have difficulty viewing the quiz, try a different browser.\n\nבהצלחה!","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1792529940000},
+  {"id":"20300@moodle.huji.ac.il/2026-27","c":"mech","t":"תרגיל בית 1","d":"2026-10-22","time":"14:00","end_d":"2026-10-22","end_time":"14:00","type":"assignment","i":"📋","desc":"נתקעתם בשאלה ולא הצלחתם להתקדם? קבוצות הסדנה פתוחות בפניכם; המדריכים שם בשביל לעזור לכם.\n\nלשאלות מנהלתיות לגבי התרגילים (טעות בתרגיל או בפתרון, שפה או ניסוח לא ברור, איחור בהגשה של לא יותר מכמה שעות מסיבות מוצדקות מאוד) - יש לפנות לבני בכתובת benny.radon@mail.huji.ac.il.","categories":"83312-מכניקה ויחסות פרטית לתלמידי הנדסה","isMoodle":true,"timestamp":1792666800000},
+  {"id":"34820@moodle.huji.ac.il/2026-27","c":"cs","t":"תרגיל 1","d":"2026-10-22","time":"23:58","end_d":"2026-10-22","end_time":"23:58","type":"assignment","i":"📋","desc":"","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1792702680000},
+  {"id":"34822@moodle.huji.ac.il/2026-27","c":"cs","t":"Quiz 1","d":"2026-10-22","time":"23:58","end_d":"2026-10-22","end_time":"23:58","type":"quiz","i":"✏️","desc":"Quiz for Lecture 1 - בקוויז זה יש לכם אפשרות של עד 2 ניסיונות להגשת הבוחן. ציון הקוויז הוא חלק מציון מגן.\n\nיש להעביר את המודל לשפה האנגלית על מנת לראות את הקוויז בצורה מסודרת.","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1792702680000},
+  {"id":"51472@moodle.huji.ac.il/2026-27","c":"la","t":"תרגיל בית 1","d":"2026-10-25","time":"23:00","end_d":"2026-10-25","end_time":"23:00","type":"assignment","i":"📋","desc":"שימו לב: אין לרשום בפתרון התרגיל פרטים מזהים.\nגודל הקובץ המקסימלי שניתן להעלות הוא 10MB.","categories":"80153-אלגברה ליניארית לתלמידי הנדסה ומדעים 1","isMoodle":true,"timestamp":1792962000000},
+  {"id":"30850@moodle.huji.ac.il/2026-27","c":"am","t":"בוחן 1 על פרק 0","d":"2026-10-25","time":"23:59","end_d":"2026-10-25","end_time":"23:59","type":"quiz","i":"✏️","desc":"כדי לעשות את בוחן 1, צריך להכנס קודם ל\"בוחן 1 על פרק 0\" ולקבל דף שאלות. דף השאלות הזה פרטי - כל תלמיד מקבל משהו קצת שונה . אתם צריכים לכתוב את הפתרונות המלאים על דף (לא רק התוצאות) ואז לסרוק את זה לקובץ PDF ולעלות למערכת כאן.  מותר גם לכתוב ביד על טבלט ואז לשמור כקובץ PDF ולעלות, אבל אסור \"להדפיס\" פתרון דרך  WORD, TEX, LYX או כדומה, חוץ מבמקרים שיש אישור מטעם האוניברסיטה להשתמש במחשב במבחנים. \n\nצריך ללחוץ על הכפתור \"להגיש\" אחרי שבדקתם שמה שעליתם נראת בסדר.","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1792965540000},
+  {"id":"30865@moodle.huji.ac.il/2026-27","c":"am","t":"מבדק 2","d":"2026-10-28","time":"23:59","end_d":"2026-10-28","end_time":"23:59","type":"check","i":"📝","desc":"","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1793224740000},
+  {"id":"20301@moodle.huji.ac.il/2026-27","c":"mech","t":"תרגיל בית 2","d":"2026-10-29","time":"21:00","end_d":"2026-10-29","end_time":"21:00","type":"assignment","i":"📋","desc":"נתקעתם בשאלה ולא הצלחתם להתקדם? קבוצות הסדנה פתוחות בפניכם; המדריכים שם בשביל לעזור לכם.\n\nלשאלות מנהלתיות לגבי התרגילים (טעות בתרגיל או בפתרון, שפה או ניסוח לא ברור, איחור בהגשה של לא יותר מכמה שעות מסיבות מוצדקות מאוד) - יש לפנות לבני בכתובת benny.radon@mail.huji.ac.il.","categories":"83312-מכניקה ויחסות פרטית לתלמידי הנדסה","isMoodle":true,"timestamp":1793300400000},
+  {"id":"34852@moodle.huji.ac.il/2026-27","c":"cs","t":"Quiz 2","d":"2026-10-29","time":"23:58","end_d":"2026-10-29","end_time":"23:58","type":"quiz","i":"✏️","desc":"Quiz for Lecture 2 - בקוויז זה יש לכם אפשרות של עד 2 ניסיונות להגשת הבוחן. יש קנס על מענה שגוי.\n\nרק בשאלה 1 אין הגבלה על מספר נסיונות המענה.\n\nציון הקוויז הוא חלק מציון מגן עבור ציון עובר (60 ומעלה) בקוויז.\n\nהערה 1:  ב Quiz 2 שאלה 5 - מומלץ  לקרוא על הערך concierge ( האופרטור _ ) בתת פרק 1.2,\n\nהערה 2:  שימו לב: כאשר אתם עונים על הקוויז יש להעביר את המודל למצב תצוגה באנגלית!\nאחרת שורות קוד כמו\n_ = a\nמוצגות הפוך\na = _","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1793311080000,"open_d":"2026-10-18","open_time":"14:35"},
+  {"id":"34901@moodle.huji.ac.il/2026-27","c":"cs","t":"תרגיל 2","d":"2026-10-29","time":"23:58","end_d":"2026-10-29","end_time":"23:58","type":"assignment","i":"📋","desc":"הערות ורמזים:\n\nשאלה 2) בשאלה 2 ויתכן שגם בשאלות נוספות בתרגיל עליכם להשתמש בפונקציה SPLIT על מחרוזות.\n\nראו הסבר על ()s.split בקובץ 4-Ex2_.pdf [1] שהועלה לתיקיה של Lecture 2 [2] במודל.\n\nשאלה 6) בשאלה 6 מומלץ להעזר בשיטות על מחרוזות. קראו בעיון את הקובץ CS23-strings-input-2.1.pdf [3]  מהתיקיה  Lecture 2 [2] .\n\n\nLinks:\n------\n[1] https://moodle.huji.ac.il/2026-27/pluginfile.php/293806/mod_folder/content/0/4-Ex2_.pdf?forcedownload=1\n[2] https://moodle.huji.ac.il/2026-27/mod/folder/view.php?id=103260\n[3] https://moodle.huji.ac.il/2026-27/pluginfile.php/293806/mod_folder/content/0/CS23-strings-input-2.1.pdf?forcedownload=1","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1793311080000,"open_d":"2026-10-18","open_time":"12:20"},
+  {"id":"62727@moodle.huji.ac.il/2026-27","c":"la","t":"תרגיל בית 2","d":"2026-11-01","time":"23:00","end_d":"2026-11-01","end_time":"23:00","type":"assignment","i":"📋","desc":"שימו לב: אין לרשום בפתרון התרגיל פרטים מזהים.\nבפרט, אסור לרשום על הפתרון את שמכם או את מספר תעודת הזהות שלכם.","categories":"80153-אלגברה ליניארית לתלמידי הנדסה ומדעים 1","isMoodle":true,"timestamp":1793566800000},
+  {"id":"30851@moodle.huji.ac.il/2026-27","c":"am","t":"בוחן 2 על שבוע 1","d":"2026-11-01","time":"23:59","end_d":"2026-11-01","end_time":"23:59","type":"quiz","i":"✏️","desc":"הבוחן על חומר של שבוע 1 - עמודים 1-1 עד 1-5 מפרק 1.\n\nכדי לעשות את בוחן 2, צריך להכנס קודם ל\"בוחן 2\" ולקבל דף שאלות. דף השאלות הזה פרטי - כל תלמיד מקבל משהו קצת שונה . אתם צריכים לכתוב את הפתרונות המלאים על דף (לא רק התוצאות) ואז לסרוק את זה לקובץ PDF ולעלות למערכת כאן.","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1793570340000},
+  {"id":"72896@moodle.huji.ac.il/2026-27","c":"la","t":"בוחן 1 — ציונים ומשוב","d":"2026-11-03","time":"21:30","end_d":"2026-11-03","end_time":"21:30","type":"milestone","i":"📊","desc":"כאן ניתן לראות את הבוחן שלכם ללא פרטים מזהים, את הציון ואת המשוב (בהערות ו/או בקבצים).\n\nהבוחן נבדק בהתאם למחוון הבא:\n\nשאלה 1 (70 נקודות)\n\nסעיף א' (40 נקודות) \n10 נקודות על תשובה סופית נכונה\n20 נקודות על טכניקת דירוג\n10 נקודות על טכניקת מציאת פתרון מפורש\n\nסעיף ב' (30 נקודות)\n10 נקודות על תשובה סופית נכונה (המטריצות אינן שקולות-שורה)\n20 נקודות על הוכחה נכונה (כולל דירוג ונימוק)\n\nטעויות חישוב הורידו 2-3 נקודות, אלא אם כן גרמו לדרך הפתרון להיות טריוויאלית ואז הורידו את רב הנקודות.\n\nשאלה 2 (30 נקודות - 10 נקודות לסעיף)\n10 נקודות לכל הגדרה, בהשוואה להגדרות מההרצאות, כשהדגש הוא על נכונות לוגית ולא על ניסוח מילה-במילה.","categories":"80153-אלגברה ליניארית לתלמידי הנדסה ומדעים 1","isMoodle":true,"timestamp":1793734200000},
+  {"id":"30867@moodle.huji.ac.il/2026-27","c":"am","t":"מבדק 3","d":"2026-11-03","time":"23:59","end_d":"2026-11-03","end_time":"23:59","type":"check","i":"📝","desc":"המבדק על החומר מעמודים 2-10 עד סוף פרק 3 של חומר הקורס.\n\nבכל שאלה, צריך לציין את כל האפשריות הנכונות.\n\nאפשר לעשות את המבדק עד 3 פעמים.","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1793743140000},
+  {"id":"20302@moodle.huji.ac.il/2026-27","c":"mech","t":"תרגיל בית 3","d":"2026-11-05","time":"21:00","end_d":"2026-11-05","end_time":"21:00","type":"assignment","i":"📋","desc":"נתקעתם בשאלה ולא הצלחתם להתקדם? קבוצות הסדנה פתוחות בפניכם; המדריכים שם בשביל לעזור לכם.\n\nלשאלות מנהלתיות לגבי התרגילים (טעות בתרגיל או בפתרון, שפה או ניסוח לא ברור, איחור בהגשה של לא יותר מכמה שעות מסיבות מוצדקות מאוד) - יש לפנות לבני בכתובת benny.radon@mail.huji.ac.il.","categories":"83312-מכניקה ויחסות פרטית לתלמידי הנדסה","isMoodle":true,"timestamp":1793905200000},
+  {"id":"70966@moodle.huji.ac.il/2026-27","c":"la","t":"תרגיל בית 3","d":"2026-11-08","time":"23:00","end_d":"2026-11-08","end_time":"23:00","type":"assignment","i":"📋","desc":"שימו לב: אין לרשום בפתרון התרגיל פרטים מזהים.\nבפרט, אסור לרשום על הפתרון את שמכם או את מספר תעודת הזהות שלכם. \nגודל הקובץ המקסימלי שניתן להעלות הוא 10MB.","categories":"80153-אלגברה ליניארית לתלמידי הנדסה ומדעים 1","isMoodle":true,"timestamp":1794171600000},
+  {"id":"34854@moodle.huji.ac.il/2026-27","c":"cs","t":"תרגיל 3","d":"2026-11-08","time":"23:58","end_d":"2026-11-08","end_time":"23:58","type":"assignment","i":"📋","desc":"","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1794175080000},
+  {"id":"34856@moodle.huji.ac.il/2026-27","c":"cs","t":"Quiz 3","d":"2026-11-08","time":"23:58","end_d":"2026-11-08","end_time":"23:58","type":"quiz","i":"✏️","desc":"הערה 1: מספר נסיונות המענה האפשרי בקוויז אינו מוגבל (ולא רק 2), אבל יש עונש של 10% על מענה שגוי בחלק מהשאלות.\n\nבידקו את עצמכם ב IDLE או ב SPYDER לפני שאתם מגישים את התשובה בקוויז.\n\nהערה 2:  שימו לב: כאשר אתם עונים על הקוויז יש להעביר את המודל למצב תצוגה באנגלית.","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1794175080000},
+  {"id":"30852@moodle.huji.ac.il/2026-27","c":"am","t":"בוחן 3","d":"2026-11-08","time":"23:59","end_d":"2026-11-08","end_time":"23:59","type":"quiz","i":"✏️","desc":"כדי לעשות את בוחן 3, צריך להכנס קודם ל\"בוחן 3\" ולקבל דף שאלות. דף השאלות הזה פרטי - כל תלמיד מקבל משהו קצת שונה . אתם צריכים לכתוב את הפתרונות המלאים על דף (לא רק התוצאות) ואז לסרוק את זה לקובץ PDF ולעלות למערכת כאן.","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1794175140000},
+  {"id":"30869@moodle.huji.ac.il/2026-27","c":"am","t":"מבדק 4","d":"2026-11-10","time":"23:59","end_d":"2026-11-10","end_time":"23:59","type":"check","i":"📝","desc":"המבדק על החומר של כל פרק 4 של חומר הקורס.\n\nבכל שאלה, צריך לציין את כל האפשריות הנכונות.\n\nאפשר לעשות את המבדק עד 3 פעמים.","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1794347940000},
+  {"id":"20303@moodle.huji.ac.il/2026-27","c":"mech","t":"תרגיל בית 4","d":"2026-11-12","time":"21:00","end_d":"2026-11-12","end_time":"21:00","type":"assignment","i":"📋","desc":"נתקעתם בשאלה ולא הצלחתם להתקדם? קבוצות הסדנה פתוחות בפניכם; המדריכים שם בשביל לעזור לכם.\n\nלשאלות מנהלתיות לגבי התרגילים (טעות בתרגיל או בפתרון, שפה או ניסוח לא ברור, איחור בהגשה של לא יותר מכמה שעות מסיבות מוצדקות מאוד) - יש לפנות לבני בכתובת benny.radon@mail.huji.ac.il.","categories":"83312-מכניקה ויחסות פרטית לתלמידי הנדסה","isMoodle":true,"timestamp":1794510000000},
+  {"id":"34860@moodle.huji.ac.il/2026-27","c":"cs","t":"תרגיל 4","d":"2026-11-12","time":"23:45","end_d":"2026-11-12","end_time":"23:45","type":"assignment","i":"📋","desc":"תרגיל 4 - משחק צוללות\n\nהערות:\n\n* שאלה 3) כדי להגריל מספר שלם אקראי בטווח a..b (כולל b)\n\nניתן להשתמש בפוקציה RANDOM.RANDINT(A,B) מהמודול RANDOM .  ראו הסבר קצר בקובץ הוורד שהועלה לתיקיה Lecture 4 [1]  בשבוע 4\n\n\n\nLinks:\n------\n[1] https://moodle.huji.ac.il/2026-27/mod/folder/view.php?id=103269","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1794519900000,"open_d":"2026-11-01","open_time":"12:00"},
+  {"id":"34862@moodle.huji.ac.il/2026-27","c":"cs","t":"Quiz 4","d":"2026-11-12","time":"23:45","end_d":"2026-11-12","end_time":"23:45","type":"quiz","i":"✏️","desc":"שאלות 1-6 : \"מה יודפס\" מעקב אחרי קוד של lists.\n\nשאלות 7-13: כתיבת פונקציות במחרוזות. \n\nשימו לב: מספר נסיונות המענה האפשרי בשאלות אלו אינו מוגבל (ולא רק 2), אבל יש קנס של 10% על מענה שגוי בחלק מהשאלות.\n\nבידקו את עצמכם ב IDLE או ב Spyder לפני שאתם מגישים את התשובה בקוויז.\n\nניתן להניח את תקינות הפרמטרים לפי ההנחיות בכל שאלה.\n\nהעבירו את המודל לאנגלית (בפרט בשאלות 7-13) על מנת לראות את השאלה מוצגת בצורה נוחה.","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1794519900000,"open_d":"2026-11-01","open_time":"12:00"},
+  {"id":"73540@moodle.huji.ac.il/2026-27","c":"la","t":"תרגיל בית 4","d":"2026-11-15","time":"23:00","end_d":"2026-11-15","end_time":"23:00","type":"assignment","i":"📋","desc":"שימו לב: אין לרשום בפתרון התרגיל פרטים מזהים.\nבפרט, אסור לרשום על הפתרון את שמכם או את מספר תעודת הזהות שלכם. \nגודל הקובץ המקסימלי שניתן להעלות הוא 10MB.","categories":"80153-אלגברה ליניארית לתלמידי הנדסה ומדעים 1","isMoodle":true,"timestamp":1794776400000},
+  {"id":"30853@moodle.huji.ac.il/2026-27","c":"am","t":"בוחן 4","d":"2026-11-15","time":"23:59","end_d":"2026-11-15","end_time":"23:59","type":"quiz","i":"✏️","desc":"הבוחן על חומר של עמודים 2-10 עד סוף פרק 3 של חומר הקורס.\n\nכדי לעשות את בוחן 4, צריך להכנס קודם ל\"בוחן 4\" ולקבל דף שאלות. דף השאלות הזה פרטי - כל תלמיד מקבל משהו קצת שונה . אתם צריכים לכתוב את הפתרונות המלאים על דף (לא רק התוצאות) ואז לסרוק את זה לקובץ PDF ולעלות למערכת כאן.","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1794779940000},
+  {"id":"86197@moodle.huji.ac.il/2026-27","c":"mech","t":"שאלת־סקר שינוי מועד הבוחן 04.12 ל-18.12","d":"2026-11-17","time":"16:00","end_d":"2026-11-17","end_time":"16:00","type":"poll","i":"🗳️","desc":"האם לשנות את מועד הבוחן?","categories":"83312-מכניקה ויחסות פרטית לתלמידי הנדסה","isMoodle":true,"timestamp":1794924000000},
+  {"id":"20305@moodle.huji.ac.il/2026-27","c":"mech","t":"תרגיל בית 5","d":"2026-11-19","time":"21:00","end_d":"2026-11-19","end_time":"21:00","type":"assignment","i":"📋","desc":"נתקעתם בשאלה ולא הצלחתם להתקדם? קבוצות הסדנה פתוחות בפניכם; המדריכים שם בשביל לעזור לכם.\n\nלשאלות מנהלתיות לגבי התרגילים (טעות בתרגיל או בפתרון, שפה או ניסוח לא ברור, איחור בהגשה של לא יותר מכמה שעות מסיבות מוצדקות מאוד) - יש לפנות לבני בכתובת benny.radon@mail.huji.ac.il.","categories":"83312-מכניקה ויחסות פרטית לתלמידי הנדסה","isMoodle":true,"timestamp":1795114800000},
+  {"id":"34872@moodle.huji.ac.il/2026-27","c":"cs","t":"Quiz 5.2 - list comprehension","d":"2026-11-19","time":"23:45","end_d":"2026-11-19","end_time":"23:45","type":"quiz","i":"✏️","desc":"שאלות 1,2 הן תירגול בנושא LIST COMPREHENSION.\n\nשאלה 3 היא שאלה כללית על מחרוזות ורשימות (ללא list comprehension).","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1795124700000,"open_d":"2026-11-08","open_time":"13:00"},
+  {"id":"34870@moodle.huji.ac.il/2026-27","c":"cs","t":"Quiz 5.1 - dictionary","d":"2026-11-19","time":"23:50","end_d":"2026-11-19","end_time":"23:50","type":"quiz","i":"✏️","desc":"","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1795125000000,"open_d":"2026-11-08","open_time":"13:00"},
+  {"id":"34868@moodle.huji.ac.il/2026-27","c":"cs","t":"תרגיל 5","d":"2026-11-19","time":"23:58","end_d":"2026-11-19","end_time":"23:58","type":"assignment","i":"📋","desc":"1) מטריצת periMat\n\n2) sets of letters\n\n3) dict same_vowels","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1795125480000,"open_d":"2026-11-08","open_time":"13:00"},
+  {"id":"30871@moodle.huji.ac.il/2026-27","c":"am","t":"מבדק 5","d":"2026-11-19","time":"23:59","end_d":"2026-11-19","end_time":"23:59","type":"check","i":"📝","desc":"המבדק על החומר של כל פרק 5 של חומר הקורס.\n\nבכל שאלה, צריך לציין את כל האפשריות הנכונות.\n\nאפשר לעשות את המבדק עד 3 פעמים.\n\nיכול להיות שיעזור לשנות את גודל המסך (זום) בכדי לראות חלק מן השאלות.","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1795125540000},
+  {"id":"76850@moodle.huji.ac.il/2026-27","c":"la","t":"תרגיל בית 5","d":"2026-11-22","time":"23:00","end_d":"2026-11-22","end_time":"23:00","type":"assignment","i":"📋","desc":"שימו לב: אין לרשום בפתרון התרגיל פרטים מזהים.\nבפרט, אסור לרשום על הפתרון את שמכם או את מספר תעודת הזהות שלכם. \nגודל הקובץ המקסימלי שניתן להעלות הוא 10MB.","categories":"80153-אלגברה ליניארית לתלמידי הנדסה ומדעים 1","isMoodle":true,"timestamp":1795381200000},
+  {"id":"30854@moodle.huji.ac.il/2026-27","c":"am","t":"בוחן 5","d":"2026-11-22","time":"23:59","end_d":"2026-11-22","end_time":"23:59","type":"quiz","i":"✏️","desc":"הבוחן על חומר של פרק 4 של חומר הקורס.\n\nכדי לעשות את בוחן 5, צריך להכנס קודם ל\"בוחן 5\" ולקבל דף שאלות. דף השאלות הזה פרטי - כל תלמיד מקבל משהו קצת שונה . אתם צריכים לכתוב את הפתרונות המלאים על דף (לא רק התוצאות) ואז לסרוק את זה לקובץ PDF ולעלות למערכת כאן.","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1795384740000},
+  {"id":"20306@moodle.huji.ac.il/2026-27","c":"mech","t":"תרגיל בית 6","d":"2026-11-26","time":"21:00","end_d":"2026-11-26","end_time":"21:00","type":"assignment","i":"📋","desc":"נתקעתם בשאלה ולא הצלחתם להתקדם? קבוצות הסדנה פתוחות בפניכם; המדריכים שם בשביל לעזור לכם.\n\nלשאלות מנהלתיות לגבי התרגילים (טעות בתרגיל או בפתרון, שפה או ניסוח לא ברור, איחור בהגשה של לא יותר מכמה שעות מסיבות מוצדקות מאוד) - יש לפנות לבני בכתובת benny.radon@mail.huji.ac.il.","categories":"83312-מכניקה ויחסות פרטית לתלמידי הנדסה","isMoodle":true,"timestamp":1795719600000},
+  {"id":"34876@moodle.huji.ac.il/2026-27","c":"cs","t":"תרגיל 6","d":"2026-11-26","time":"23:58","end_d":"2026-11-26","end_time":"23:58","type":"assignment","i":"📋","desc":"תרגיל 6: \n\nשאלות 1,2 ריבוע קסם\n\nשאלה 3 SHALLOW COPY / DEEPCOPY\n\nכרגיל: מומלץ לפתור את כל שאלה קודם בסביבת הפיתוח SPYDER  או ב IDLE !! ורק אחר כך להעתיק את הפתרון לקוויז.\n\nנסו לעבוד עם SPYDER זאת סביבה נוחה מאוד! למי שיש שאלה על הסביבה SPYDER - נשמח להדגים בשעת התרגיל.","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1795730280000,"open_d":"2026-11-15","open_time":"10:00"},
+  {"id":"30872@moodle.huji.ac.il/2026-27","c":"am","t":"מבדק 6","d":"2026-11-26","time":"23:59","end_d":"2026-11-26","end_time":"23:59","type":"check","i":"📝","desc":"המבדק על פרק 6.\nבכל שאלה, צריך לציין את כל האפשריות הנכונות.\n\nב ה צ ל ח ה !","categories":"80114-מתמטיקה שימושית (1)","isMoodle":true,"timestamp":1795730340000},
+  {"id":"85886@moodle.huji.ac.il/2026-27","c":"la","t":"תרגיל בית 6","d":"2026-11-29","time":"23:00","end_d":"2026-11-29","end_time":"23:00","type":"assignment","i":"📋","desc":"","categories":"80153-אלגברה ליניארית לתלמידי הנדסה ומדעים 1","isMoodle":true,"timestamp":1795986000000},
+  {"id":"34903@moodle.huji.ac.il/2026-27","c":"cs","t":"Quiz 6 - Time Complexity","d":"2026-12-01","time":"23:58","end_d":"2026-12-01","end_time":"23:58","type":"quiz","i":"✏️","desc":"ניתוח זמני ריצה - TIME COMPLEXITY\n\n- ניתן לענות על הקוויז פעם אחת בלבד. ציון עובר בקוויז הוא 60.\n\n- מומלץ לעבור על 2 הקבצים \"SIMPLE TIME COMPLEXITY.PDF\" וקובץ ה JUPYTER \n\nשהועלו ליחידה 8 לתיקיה LECTURE 8 [1] . \n\n\n\nLinks:\n------\n[1] https://moodle.huji.ac.il/2026-27/mod/folder/view.php?id=103288","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1796162280000,"open_d":"2026-11-17","open_time":"11:00"},
+  {"id":"20327@moodle.huji.ac.il/2026-27","c":"mech","t":"סקר הבוחן הגדול","d":"2026-12-05","time":"23:59","end_d":"2026-12-05","end_time":"23:59","type":"poll","i":"🗳️","desc":"נשמח שתענו על הסקר, כדי להבין את הרגשתכם הכללית לגביו [smile]\n\nהסקר אנונימי, והתשובות לא משפיעות על הציונים.","categories":"83312-מכניקה ויחסות פרטית לתלמידי הנדסה","isMoodle":true,"timestamp":1796507940000,"open_d":"2026-12-04","open_time":"12:00"},
+  {"id":"2@moodle.huji.ac.il/2026-27","c":"gen","t":"Start of semester 2","d":"2027-03-07","time":"00:00","end_d":"2027-03-07","end_time":"00:00","type":"milestone","i":"📌","desc":"Start of semester 2","categories":"Site events","isMoodle":true,"timestamp":1804370400000},
+  {"id":"34817@moodle.huji.ac.il/2026-27","c":"cs","t":"תיבת הגשה לטפסי 3010 - מילואימניקים","d":"2027-03-27","time":"23:59","end_d":"2027-03-27","end_time":"23:59","type":"milestone","i":"📌","desc":"סטודנטים וסטודנטיות שהיו במילואים במהלך הסמסטר מתבקשים להעלות את טופס 3010 לפה.\n\nגם מי שכבר העבירו טופס במייל מתבקשים להעלות אותו לפה בנוסף.","categories":"76639_1-מבוא למדעי המחשב עבור הנדסת חשמל ופיסיקה יישומית","isMoodle":true,"timestamp":1806181140000},
+  {"id":"3@moodle.huji.ac.il/2026-27","c":"gen","t":"Start of semester 3","d":"2027-06-30","time":"00:00","end_d":"2027-06-30","end_time":"00:00","type":"milestone","i":"📌","desc":"Start of semester 3","categories":"Site events","isMoodle":true,"timestamp":1814302800000},
+  {"id":"18123@moodle.huji.ac.il/2026-27","c":"gen","t":"מבחן קורס הכרת משאבי הספרייה בפקולטה למדעי הטבע","d":"2027-08-19","time":"23:59","end_d":"2027-08-19","end_time":"23:59","type":"exam","i":"🔴","desc":"לפניכם 10 שאלות אמריקאיות. יש לבחור בתשובה נכונה אחת לכל שאלה.\n\nציון עובר במבחן הוא 80 ואפשר להיבחן פעמיים בלבד. אין צורך להיבחן פעמיים אם קיבלתם ציון עובר במבחן הראשון.\n\nאם לא עברתם את המבחן פעמיים יש לתאם הדרכה אישית באמצעות הפנייה לדוא\"ל:  jslcourse@savion.huji.ac.il בציון שם מלא, ת\"ז .\n\n\t* יש לעבוד עם הקישור הבא לקטלוג https://hufind.huji.ac.il [1]\n\t* כדי לענות על שאלות המבחן מהבית או ממחשב נייד: \nיש להתחבר עם הזדהות HUJI דרך אתר הספרייה בלחיצה על הכפתור הספרייה המקוונת [2]\nפרטים נוספים על דרכי ההתחברות - \"גישה מרחוק [3]\".\n\nבהצלחה \nצוות הספרייה\n\n\n\nLinks:\n------\n[1] https://huji-primo.hosted.exlibrisgroup.com/primo-explore/search?vid=972HUJI_V1&amp;sortby=rank&amp;lang=iw_IL\n[2] https://libraries.huji.ac.il/harman\n[3] https://huji-il.libguides.com/c.php?g=957327&amp;p=7665648","categories":"76408-הכרת משאבי הספרייה לתלמידי מדעי הטבע- קורס מתוקשב","isMoodle":true,"timestamp":1818709140000}
 ];
 
-let MOODLE_EVENTS = [...DEFAULT_MOODLE_EVENTS];
+let MOODLE_EVENTS = mergeMoodleEvents(DEFAULT_MOODLE_EVENTS, []);
 try {
   const savedMoodle = localStorage.getItem('study_moodle_events');
   if (savedMoodle) {
     const parsed = JSON.parse(savedMoodle);
-    if (Array.isArray(parsed) && parsed.length >= DEFAULT_MOODLE_EVENTS.length && parsed.some(e => e.open_d)) {
-      MOODLE_EVENTS = parsed;
-    } else {
-      localStorage.setItem('study_moodle_events', JSON.stringify(DEFAULT_MOODLE_EVENTS));
+    if (Array.isArray(parsed)) {
+      MOODLE_EVENTS = mergeMoodleEvents(DEFAULT_MOODLE_EVENTS, parsed);
     }
-  } else {
-    localStorage.setItem('study_moodle_events', JSON.stringify(DEFAULT_MOODLE_EVENTS));
   }
+  localStorage.setItem('study_moodle_events', JSON.stringify(MOODLE_EVENTS));
 } catch(e) {}
 let EVENTS = [...BASE_EVENTS, ...MOODLE_EVENTS];
 
@@ -1873,6 +2122,40 @@ const fmtShortIso = iso => {
   return p.length === 3 ? `${p[2]}.${p[1]}` : iso;
 };
 const cName = k => k === 'gen' ? 'כללי' : (COURSES[k] ? COURSES[k].short : 'כללי');
+function escapeHTML(str) {
+  return String(str || '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[ch]);
+}
+function formatSafeDescHTML(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return '';
+  const tokenRe = /(https?:\/\/[^\s<>"'\]]+|[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,})/g;
+  let out = '';
+  let lastIdx = 0;
+  for (const m of text.matchAll(tokenRe)) {
+    out += escapeHTML(text.slice(lastIdx, m.index));
+    let token = m[0];
+    let trailing = '';
+    const trailMatch = token.match(/[.,;:!?)]+$/);
+    if (trailMatch) {
+      trailing = trailMatch[0];
+      token = token.slice(0, -trailing.length);
+    }
+    if (/^https?:\/\//i.test(token)) {
+      const cleanUrl = token.replace(/&amp;/g, '&');
+      const safeHref = escapeHTML(cleanUrl);
+      const label = cleanUrl.length > 52 ? escapeHTML(cleanUrl.slice(0, 49) + '...') : safeHref;
+      out += `<a href="${safeHref}" target="_blank" rel="noopener noreferrer">${label}</a>${escapeHTML(trailing)}`;
+    } else {
+      const safeMail = escapeHTML(token);
+      out += `<a href="mailto:${safeMail}">${safeMail}</a>${escapeHTML(trailing)}`;
+    }
+    lastIdx = m.index + m[0].length;
+  }
+  out += escapeHTML(text.slice(lastIdx));
+  return out.replace(/\r?\n/g, '<br>');
+}
 
 // ?now=2026-10-12T09:30 lets you preview the app at any moment
 function now(){
@@ -1988,11 +2271,13 @@ function evHTML(e, n){
   const color = e.c === 'gen' ? 'var(--gen)' : (COURSES[e.c] ? COURSES[e.c].color : 'var(--accent)');
   const moodleBadge = e.isMoodle ? `<span class="moodle-badge" title="סונכרן מ-Moodle">🎓 מודל</span>` : '';
   const openInfo = e.open_d ? ` · נפתח ${fmtShortIso(e.open_d)}${e.open_time ? ' ' + e.open_time : ''}` : '';
-  const descAttr = e.desc ? ` title="${e.desc.replace(/"/g, '&quot;')}"` : '';
-  return `<div class="ev c-${e.c} t-${e.type} ${past ? 'past' : ''} ${!past && d <= 3 ? 'soon' : ''}"${descAttr}>
+  const descBlock = e.desc
+    ? `<details class="ev-details"><summary>פרטים והנחיות</summary><div class="ev-desc-body">${formatSafeDescHTML(e.desc)}</div></details>`
+    : '';
+  return `<div class="ev c-${e.c} t-${e.type} ${past ? 'past' : ''} ${!past && d <= 3 ? 'soon' : ''}">
     <div class="ico">${e.i}</div>
-    <div class="body"><b>${e.t}</b>${moodleBadge}
-      <span class="small muted"><span class="dot" style="background:${color}"></span> ${cName(e.c)} · ${TYPE_NAME[e.type] || 'אירוע'}${openInfo}${e.time ? ' · עד ' + e.time : ''}</span></div>
+    <div class="body"><b>${escapeHTML(e.t)}</b>${moodleBadge}
+      <span class="small muted"><span class="dot" style="background:${color}"></span> ${cName(e.c)} · ${TYPE_NAME[e.type] || 'אירוע'}${openInfo}${e.time ? ' · עד ' + e.time : ''}</span>${descBlock}</div>
     <div class="when"><span class="count">${countdown(e, n)}</span>יום ${DAYS_S[evDate(e).getDay()]} ${fmtDate(evDate(e))}</div>
   </div>`;
 }
@@ -2268,16 +2553,18 @@ function showCourse(k){
         </table></div><p class="small muted">מ = מבדק (על חומר שבוע) · ב = בוחן (על פרק) · ייתכנו שינויים</p>`, {full:true, closed:true});
     }
 
-    // Associated tasks from task tracker
-    const courseTasks = (typeof getTasks === 'function' ? getTasks() : []).filter(t => t.c === k);
+    // Associated tasks from task tracker (open tasks first, completed after)
+    const courseTasks = (typeof getTasks === 'function' ? getTasks() : [])
+      .filter(t => t.c === k)
+      .sort((a, b) => Number(a.done) - Number(b.done));
     if (courseTasks.length) {
       const taskBody = `<div class="task-list" style="max-height:none">
         ${courseTasks.map(t => `
           <div class="task-item ${t.done ? 'done' : ''}" style="margin-bottom:6px">
             <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}'); showCourse('${k}');">
             <div class="t-body">
-              <div class="t-name">${t.title}</div>
-              ${t.date ? `<div class="t-meta">📅 יעד: ${t.date}</div>` : ''}
+              <div class="t-name">${escapeHTML(t.title)}</div>
+              ${t.date ? `<div class="t-meta">📅 יעד: ${t.date}${t.time ? ' · ' + t.time : ''}</div>` : ''}
             </div>
             <span class="pill" style="font-size:0.72rem">${t.done ? 'הוגש ✅' : 'פתוח ⏳'}</span>
           </div>
@@ -2473,6 +2760,8 @@ function getTasks() {
       id: taskId,
       c: ev.c,
       title: ev.t,
+      type: ev.type || 'assignment',
+      icon: ev.i || '📋',
       date: ev.d,
       time: ev.time || '',
       open_d: ev.open_d || '',
@@ -2657,20 +2946,43 @@ function renderEligibility() {
   if (!grid) return;
 
   const cfg = [
-    { key: 'mech', name: 'מכניקה', req: 10, total: 13, rule: 'חובת הגשה 10 מתוך 13' },
-    { key: 'cs', name: 'מדמ״ח', req: 7, total: 9, rule: 'ציון עובר ב־n−2 (7 מתוך 9)' },
-    { key: 'la', name: 'אלגברה', req: 10, total: 12, rule: '3% מגן ישיר מההגשות' },
-    { key: 'am', name: 'מת״פ', req: 8, total: 10, rule: 'תרגול ומבדקים שבועיים' }
+    {
+      key: 'mech', name: 'מכניקה', req: 10, total: 13,
+      rule: 'חובת הגשה 10 מתוך 13',
+      filter: t => t.type === 'assignment' || t.custom
+    },
+    {
+      key: 'cs', name: 'מדמ״ח', req: 7, total: 9,
+      rule: 'ציון עובר ב־n−2 (7 מתוך 9)',
+      filter: t => t.type === 'assignment' || t.custom,
+      extraStat: list => {
+        const quizzes = list.filter(t => t.type === 'quiz');
+        const qDone = quizzes.filter(t => t.done).length;
+        return quizzes.length ? ` · קוויזים: ${qDone}/${quizzes.length}` : '';
+      }
+    },
+    {
+      key: 'la', name: 'אלגברה', req: 8, total: 12,
+      rule: 'ממוצע 8 הטובות (3% ישיר)',
+      filter: t => t.type === 'assignment' || t.custom
+    },
+    {
+      key: 'am', name: 'מת״פ', req: 8, total: 10,
+      rule: 'תרגול ומבדקים שבועיים',
+      filter: t => t.type === 'check' || t.type === 'quiz' || t.type === 'assignment' || t.custom
+    }
   ];
 
   grid.innerHTML = cfg.map(item => {
-    const list = tasks.filter(t => t.c === item.key);
+    const courseList = tasks.filter(t => t.c === item.key);
+    const list = courseList.filter(item.filter);
     const done = list.filter(t => t.done).length;
     const isEligible = done >= item.req;
     const remaining = Math.max(0, item.req - done);
     const pct = Math.min(100, Math.round((done / item.total) * 100));
     const badgeText = isEligible ? 'זכאי ✅' : (done > 0 ? `הוגשו ${done}/${item.req}` : 'טרם הוגש');
     const badgeCls = isEligible ? 'ok' : 'warn';
+    const extra = item.extraStat ? item.extraStat(courseList) : '';
 
     return `
       <div class="el-card" style="--c:var(--${item.key})">
@@ -2680,12 +2992,72 @@ function renderEligibility() {
         </h4>
         <div class="el-bar"><div class="el-fill" style="width:${pct}%"></div></div>
         <div class="el-stat">
-          <span>הוגשו: <b>${done}/${item.total}</b> <span class="muted">(${pct}%)</span></span>
+          <span>הוגשו: <b>${done}/${item.total}</b> <span class="muted">(${pct}%)${extra}</span></span>
           <span class="small muted">${item.rule} · ${isEligible ? 'הושגה זכאות' : 'חסרים עוד ' + remaining}</span>
         </div>
       </div>
     `;
   }).join('');
+}
+
+function renderTaskCardHTML(t, n) {
+  const cObj = COURSES[t.c] || { short: 'משימה אישית', color: 'var(--accent)' };
+  let dateStr = '';
+  if (t.date) {
+    const dShort = fmtShortIso(t.date);
+    dateStr = t.time ? `${dShort} · ${t.time}` : dShort;
+  }
+  let openStr = '';
+  if (t.open_d) {
+    const oShort = fmtShortIso(t.open_d);
+    openStr = t.open_time ? `נפתח ${oShort} · ${t.open_time}` : `נפתח ${oShort}`;
+  }
+  let urgBadge = '';
+  if (!t.done && t.date) {
+    const dueDt = new Date(t.date + 'T' + (t.time || '23:59'));
+    const dDiff = daysUntil({ d: t.date }, n);
+    if (dueDt < n) {
+      urgBadge = '<span class="t-urg overdue">עבר המועד</span>';
+    } else if (dDiff === 0) {
+      urgBadge = '<span class="t-urg today">היום!</span>';
+    } else if (dDiff === 1) {
+      urgBadge = '<span class="t-urg today">מחר</span>';
+    }
+  }
+  const typeLabel = t.type && TYPE_NAME[t.type]
+    ? `<span class="tag" style="font-size:.68rem">${t.icon ? t.icon + ' ' : ''}${TYPE_NAME[t.type]}</span>`
+    : '';
+  const descBlock = t.desc
+    ? `<details class="ev-details"><summary>פרטים והנחיות</summary><div class="ev-desc-body">${formatSafeDescHTML(t.desc)}</div></details>`
+    : '';
+
+  return `
+    <div class="task-swipe-box" data-task-id="${escapeHTML(t.id)}">
+      <div class="task-swipe-action swipe-act-done">
+        <span>✓</span> <span>${t.done ? 'סמן כפתוח' : 'הושלם'}</span>
+      </div>
+      <div class="task-swipe-action swipe-act-del">
+        <span>🗑️</span> <span>מחיקה</span>
+      </div>
+      <div class="task-item ${t.done ? 'done' : ''}" style="--c:${t.c === 'custom' ? 'var(--accent)' : 'var(--' + t.c + ')'}">
+        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${escapeHTML(t.id)}')" aria-label="סמן כמשימה שהושלמה">
+        <div class="t-body">
+          <div class="t-name">${escapeHTML(t.title)}</div>
+          <div class="t-meta">
+            <span class="tag" style="background:transparent;border:1px solid var(--line);font-size:.7rem">${cObj.short}</span>
+            ${typeLabel}
+            ${urgBadge}
+            ${openStr ? `<span class="t-date" style="color:var(--muted)">🔓 <bdi dir="ltr">${openStr}</bdi></span>` : ''}
+            ${dateStr ? `<span class="t-date" dir="ltr">📅 ${dateStr}</span>` : ''}
+            ${t.moodle ? '<span class="pill" style="font-size:.65rem;border-color:var(--line);color:var(--muted);background:var(--bg2)">🎓 Moodle</span>' : ''}
+            ${t.custom ? '<span class="pill" style="font-size:.65rem">אישי</span>' : ''}
+          </div>
+          ${descBlock}
+        </div>
+        <button class="t-del" onclick="deleteTask('${escapeHTML(t.id)}')" title="מחק מטלה">🗑️</button>
+      </div>
+    </div>
+  `;
 }
 
 function renderTasks() {
@@ -2707,43 +3079,24 @@ function renderTasks() {
     return;
   }
 
-  listEl.innerHTML = filtered.map(t => {
-    const cObj = COURSES[t.c] || { short: 'משימה אישית', color: 'var(--accent)' };
-    let dateStr = '';
-    if (t.date) {
-      const dShort = fmtShortIso(t.date);
-      dateStr = t.time ? `${dShort} · ${t.time}` : dShort;
-    }
-    let openStr = '';
-    if (t.open_d) {
-      const oShort = fmtShortIso(t.open_d);
-      openStr = t.open_time ? `נפתח ${oShort} · ${t.open_time}` : `נפתח ${oShort}`;
-    }
-    return `
-      <div class="task-swipe-box" data-task-id="${t.id}">
-        <div class="task-swipe-action swipe-act-done">
-          <span>✓</span> <span>${t.done ? 'סמן כפתוח' : 'הושלם'}</span>
-        </div>
-        <div class="task-swipe-action swipe-act-del">
-          <span>🗑️</span> <span>מחיקה</span>
-        </div>
-        <div class="task-item ${t.done ? 'done' : ''}" style="--c:${t.c === 'custom' ? 'var(--accent)' : 'var(--' + t.c + ')'}">
-          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" aria-label="סמן כמשימה שהושלמה">
-          <div class="t-body">
-            <div class="t-name">${t.title}</div>
-            <div class="t-meta">
-              <span class="tag" style="background:transparent;border:1px solid var(--line);font-size:.7rem">${cObj.short}</span>
-              ${openStr ? `<span class="t-date" style="color:var(--muted)">🔓 <bdi dir="ltr">${openStr}</bdi></span>` : ''}
-              ${dateStr ? `<span class="t-date" dir="ltr">📅 ${dateStr}</span>` : ''}
-              ${t.moodle ? '<span class="pill" style="font-size:.65rem;border-color:var(--line);color:var(--muted);background:var(--bg2)">🎓 Moodle</span>' : ''}
-              ${t.custom ? '<span class="pill" style="font-size:.65rem">אישי</span>' : ''}
-            </div>
-          </div>
-          <button class="t-del" onclick="deleteTask('${t.id}')" title="מחק מטלה">🗑️</button>
-        </div>
-      </div>
-    `;
-  }).join('');
+  const n = now();
+  const openTasks = filtered.filter(t => !t.done);
+  const doneTasks = filtered.filter(t => t.done).sort((a, b) =>
+    (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '')
+  );
+
+  let html = openTasks.length
+    ? openTasks.map(t => renderTaskCardHTML(t, n)).join('')
+    : '<div class="empty" style="padding:14px 10px">כל המטלות הפתוחות הושלמו! 🎉</div>';
+
+  if (doneTasks.length) {
+    html += `<details class="completed-tasks-box">
+      <summary>הושלמו (${doneTasks.length})</summary>
+      <div class="completed-tasks-list">${doneTasks.map(t => renderTaskCardHTML(t, n)).join('')}</div>
+    </details>`;
+  }
+
+  listEl.innerHTML = html;
 }
 
 const taskFiltersEl = document.getElementById('taskFilters');
@@ -2978,7 +3331,7 @@ function buildSearchIndex() {
       title: `${ev.i} ${ev.t}`,
       sub: `${cObj.short} · תאריך: ${ev.d.split('-').reverse().join('.')} ${ev.time ? '· ' + ev.time : ''}`,
       action: () => go('dates'),
-      words: `${ev.t} ${cObj.short} ${ev.d} מבחן בוחן מבדק`
+      words: `${ev.t} ${ev.desc || ''} ${cObj.short} ${ev.d} מבחן בוחן מבדק`
     });
   });
 
@@ -3512,12 +3865,27 @@ function initFirebase() {
     fbDb.ref(FB_ROOT + '/moodleEvents').on('value', snap => {
       const data = snap.val();
       if (data && Array.isArray(data) && data.length) {
-        const localRaw = localStorage.getItem('study_moodle_events');
-        if (JSON.stringify(data) !== localRaw) {
-          applyMoodleEvents(data, Date.now());
+        const beforeStr = JSON.stringify(MOODLE_EVENTS);
+        const merged = mergeMoodleEvents(MOODLE_EVENTS, data);
+        if (JSON.stringify(merged) !== beforeStr) {
+          applyMoodleEvents(data, null, { merge: true });
           if (!isInitialFbSync) {
             showToast('🔄 אירועי Moodle סונכרנו מהענן');
           }
+        }
+      }
+    });
+
+    // Listen to moodleLastSync changes from Firebase branch: /huji_study_app/moodleLastSync
+    fbDb.ref(FB_ROOT + '/moodleLastSync').on('value', snap => {
+      const meta = snap.val();
+      if (meta && meta.timestamp) {
+        const curTs = Number(localStorage.getItem('study_moodle_last_sync') || 0);
+        if (meta.timestamp > curTs) {
+          try {
+            localStorage.setItem('study_moodle_last_sync', String(meta.timestamp));
+          } catch(e){}
+          updateMoodleStatusUI('synced');
         }
       }
     });
@@ -3904,7 +4272,7 @@ function renderMoodleModalEventsList() {
       <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:.82rem">
         <span style="font-size:1.1rem">${e.i}</span>
         <div style="flex:1;min-width:0">
-          <b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.t}</b>
+          <b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(e.t)}</b>
           <span class="muted small">${cName(e.c)} · ${TYPE_NAME[e.type] || 'אירוע'}${openInfo} · עד ${fmtShortIso(e.d)} ${e.time || '09:00'}</span>
         </div>
         <span class="pill" style="font-size:.72rem;white-space:nowrap">${countdown(e, n)}</span>
@@ -3936,19 +4304,6 @@ function copyMoodleUrl() {
     document.execCommand('copy');
     showToast('📋 קישור ה-iCal הועתק ללוח');
   });
-}
-
-function formatMoodleTitle(raw) {
-  let s = (raw || '').trim();
-  s = s.replace(/^יש להגיש את\s*['"]?/, '');
-  s = s.replace(/['"]?\s*$/, '');
-  s = s.replace(/^תאריך הגשה\s*/, '');
-  s = s.replace(/\s+closes$/i, '');
-  s = s.replace(/\s+is due$/i, '');
-  s = s.replace(/\s+opens$/i, '');
-  s = s.replace(/^הגשה\s+/, '');
-  s = s.replace(/^נפתח ב\s+/, '');
-  return s.trim();
 }
 
 function parseMoodleICS(icsText) {
@@ -4016,29 +4371,24 @@ function parseMoodleICS(icsText) {
     const dateStr = `${dtObj.getFullYear()}-${pad(dtObj.getMonth()+1)}-${pad(dtObj.getDate())}`;
     const timeStr = `${pad(dtObj.getHours())}:${pad(dtObj.getMinutes())}`;
 
-    const fullText = (summary + ' ' + desc).toLowerCase();
+    const summaryL = summary.toLowerCase();
+    const descL = desc.toLowerCase();
 
     // Skip lecture attendance checks ("נוכחות בהרצאות")
-    if (summary.includes('נוכחות') || fullText.includes('נוכחות')) {
+    if (summary.includes('נוכחות') || descL.includes('נוכחות')) {
       continue;
     }
 
-    const isOpening = summary.startsWith('נפתח ב') || summary.endsWith(' opens');
+    const isOpening = summary.startsWith('נפתח ב')
+      || summaryL.endsWith(' opens')
+      || summary.endsWith(' נפתח')
+      || summary.endsWith(' נפתחת');
 
-    let evType = 'milestone', icon = '📌';
-    if (fullText.includes('מבחן') || fullText.includes('בחינה') || fullText.includes('מועד א') || fullText.includes('מועד ב')) {
-      evType = 'exam'; icon = '🔴';
-    } else if (fullText.includes('בוחן') || fullText.includes('quiz') || fullText.includes('קוויז')) {
-      evType = 'quiz'; icon = '✏️';
-    } else if (fullText.includes('מבדק')) {
-      evType = 'check'; icon = '📝';
-    } else if (fullText.includes('הגשה') || fullText.includes('תרגיל') || fullText.includes('להגיש') || fullText.includes('יש להגיש') || fullText.includes('due')) {
-      evType = 'assignment'; icon = '📋';
-    } else if (fullText.includes('הצבעה') || fullText.includes('סקר') || fullText.includes('שעת קבלה')) {
-      evType = 'poll'; icon = '🗳️';
+    const [evType, icon] = detectMoodleTypeAndIcon(summary, desc);
+    let cleanTitle = formatMoodleTitle(summary);
+    if (evType === 'milestone' && icon === '📊' && !cleanTitle.includes('ציונים ומשוב')) {
+      cleanTitle = `${cleanTitle} — ציונים ומשוב`;
     }
-
-    const cleanTitle = formatMoodleTitle(summary);
 
     const evObj = {
       id: uid,
@@ -4079,18 +4429,7 @@ function parseMoodleICS(icsText) {
     }
   }
 
-  // Deduplicate events referencing the same assignment/quiz deadline on the same date
-  const deduped = [];
-  const seen = new Set();
-  for (let ev of events) {
-    const key = `${ev.c}_${ev.d}_${ev.t}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    deduped.push(ev);
-  }
-
-  deduped.sort((a,b) => a.timestamp - b.timestamp);
-  return deduped;
+  return dedupeMoodleEvents(events);
 }
 
 async function syncMoodleCalendar(opts = {}) {
@@ -4141,19 +4480,19 @@ async function syncMoodleCalendar(opts = {}) {
       const parsed = parseMoodleICS(icsData);
       if (parsed.length > 0) {
         const nowTs = Date.now();
-        applyMoodleEvents(parsed, nowTs);
+        applyMoodleEvents(parsed, nowTs, { merge: true });
 
         if (typeof fbDb !== 'undefined' && fbDb && fbConnected) {
-          fbDb.ref(FB_ROOT + '/moodleEvents').set(parsed).catch(() => {});
+          fbDb.ref(FB_ROOT + '/moodleEvents').set(MOODLE_EVENTS).catch(() => {});
           fbDb.ref(FB_ROOT + '/moodleLastSync').set({
             timestamp: nowTs,
-            eventCount: parsed.length,
+            eventCount: MOODLE_EVENTS.length,
             status: 'success'
           }).catch(() => {});
         }
 
         if (!silent) {
-          showToast(`🎓 סונכרנו ${parsed.length} אירועים בהצלחה מ-Moodle!`);
+          showToast(`🎓 סונכרנו ${parsed.length} אירועים מ-Moodle (סה״כ ${MOODLE_EVENTS.length})!`);
         }
         return;
       }
@@ -4164,11 +4503,21 @@ async function syncMoodleCalendar(opts = {}) {
 
   // 3. Fetch from Firebase RTDB cloud branch (pushed by sync_moodle.py background service)
   try {
-    const fbRes = await fetch('https://pc-building-b3d74-default-rtdb.europe-west1.firebasedatabase.app/huji_study_app/moodleEvents.json?_t=' + Date.now(), { cache: 'no-store' });
+    const [fbRes, syncRes] = await Promise.all([
+      fetch('https://pc-building-b3d74-default-rtdb.europe-west1.firebasedatabase.app/huji_study_app/moodleEvents.json?_t=' + Date.now(), { cache: 'no-store' }),
+      fetch('https://pc-building-b3d74-default-rtdb.europe-west1.firebasedatabase.app/huji_study_app/moodleLastSync.json?_t=' + Date.now(), { cache: 'no-store' }).catch(() => null)
+    ]);
     if (fbRes.ok) {
       const fbEvents = await fbRes.json();
+      let cloudTs = null;
+      if (syncRes && syncRes.ok) {
+        try {
+          const meta = await syncRes.json();
+          if (meta && meta.timestamp) cloudTs = Number(meta.timestamp);
+        } catch(e){}
+      }
       if (Array.isArray(fbEvents) && fbEvents.length) {
-        applyMoodleEvents(fbEvents, Date.now());
+        applyMoodleEvents(fbEvents, cloudTs, { merge: true });
         if (!silent) showToast(`🎓 סונכרנו ${fbEvents.length} אירועי Moodle מהענן!`);
         return;
       }
@@ -4181,7 +4530,7 @@ async function syncMoodleCalendar(opts = {}) {
     if (res.ok) {
       const jsonEvents = await res.json();
       if (Array.isArray(jsonEvents) && jsonEvents.length) {
-        applyMoodleEvents(jsonEvents, Date.now());
+        applyMoodleEvents(jsonEvents, null, { merge: true });
         if (!silent) showToast(`🎓 נטענו ${jsonEvents.length} אירועי Moodle מהמערכת`);
         return;
       }
@@ -4194,22 +4543,20 @@ async function syncMoodleCalendar(opts = {}) {
   }
 }
 
-function applyMoodleEvents(events, syncTs) {
-  const filtered = (events || []).filter(e => !e.t.includes('נוכחות') && e.type !== 'lecture');
-  const deduped = [];
-  const seen = new Set();
-  for (const e of filtered) {
-    const cleaned = { ...e, t: formatMoodleTitle(e.t) };
-    const key = `${cleaned.c}_${cleaned.d}_${cleaned.t}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    deduped.push(cleaned);
-  }
-  MOODLE_EVENTS = deduped;
+function applyMoodleEvents(events, syncTs, opts = { merge: true }) {
+  const shouldMerge = opts.merge !== false;
+  MOODLE_EVENTS = shouldMerge
+    ? mergeMoodleEvents(MOODLE_EVENTS, events)
+    : dedupeMoodleEvents((events || []).map(normalizeMoodleEvent));
 
   try {
     localStorage.setItem('study_moodle_events', JSON.stringify(MOODLE_EVENTS));
-    if (syncTs) localStorage.setItem('study_moodle_last_sync', String(syncTs));
+    if (typeof syncTs === 'number' && syncTs > 0) {
+      const prevTs = Number(localStorage.getItem('study_moodle_last_sync') || 0);
+      if (syncTs > prevTs) {
+        localStorage.setItem('study_moodle_last_sync', String(syncTs));
+      }
+    }
   } catch(e){}
 
   updateCombinedEvents();
@@ -4250,16 +4597,16 @@ function initMoodleSync() {
     try {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length) {
-        applyMoodleEvents(parsed);
+        applyMoodleEvents(parsed, null, { merge: true });
       }
     } catch(e){}
   }
 
-  fetch('./moodle_events.json?_t=' + Date.now())
+  fetch('./moodle_events.json?_t=' + Date.now(), { cache: 'no-store' })
     .then(res => res.json())
     .then(jsonEvents => {
       if (Array.isArray(jsonEvents) && jsonEvents.length) {
-        applyMoodleEvents(jsonEvents, Date.now());
+        applyMoodleEvents(jsonEvents, null, { merge: true });
       }
     })
     .catch(() => {});
@@ -4305,7 +4652,7 @@ function initTaskSwipeGestures() {
   listEl.addEventListener('touchstart', e => {
     const box = e.target.closest('.task-swipe-box');
     if (!box) return;
-    if (e.target.matches('input[type="checkbox"], .t-del, button')) return;
+    if (e.target.closest('input[type="checkbox"], .t-del, button, summary, a, .ev-details')) return;
 
     activeBox = box;
     activeItem = box.querySelector('.task-item');

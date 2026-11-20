@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-app-v12';
+const CACHE_NAME = 'study-app-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -33,9 +33,12 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  
-  // Navigation: Network-first with offline fallback to cached index.html
-  if (e.request.mode === 'navigate') {
+
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Navigation & Moodle events JSON: Network-first with offline cache fallback
+  if (e.request.mode === 'navigate' || url.pathname.endsWith('/moodle_events.json')) {
     e.respondWith(
       fetch(e.request).then(res => {
         if (res && res.status === 200) {
@@ -43,7 +46,11 @@ self.addEventListener('fetch', e => {
           caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
         }
         return res;
-      }).catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+      }).catch(() =>
+        e.request.mode === 'navigate'
+          ? caches.match('./index.html').then(r => r || caches.match('./'))
+          : caches.match('./moodle_events.json')
+      )
     );
     return;
   }

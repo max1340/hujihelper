@@ -127,3 +127,454 @@ Failed writing to log file: [Errno 13] Permission denied: 'd:\\Study\\moodle_syn
 [2026-10-18 10:13:30] Firebase moodleEvents status: 200
 [2026-10-18 10:13:31] Firebase moodleLastSync status: 200
 [2026-10-18 10:13:31] Sync complete! 8 events saved locally and pushed to cloud.
+[2026-10-18 20:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-18 20:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-10-18 20:00:03] Successfully downloaded 17732 bytes of iCal data.
+[2026-10-18 20:00:03] Found 45 raw VEVENT blocks in iCal.
+[2026-10-18 20:00:03] Successfully processed 8 events (after deduplication and cleaning).
+[2026-10-18 20:00:03] Pushing synced events to Firebase Realtime Database...
+[2026-10-18 20:00:03] Firebase moodleEvents status: 200
+[2026-10-18 20:00:04] Firebase moodleLastSync status: 200
+[2026-10-18 20:00:04] Sync complete! 8 events saved locally and pushed to cloud.
+[2026-10-19 12:08:09] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-19 12:08:09] Fetching iCal feed from Moodle HUJI...
+[2026-10-19 12:08:13] Sync error: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение
+[2026-10-19 20:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-19 20:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-10-19 20:00:03] Successfully downloaded 17421 bytes of iCal data.
+[2026-10-19 20:00:03] Found 44 raw VEVENT blocks in iCal.
+[2026-10-19 20:00:03] Successfully processed 8 events (after deduplication and cleaning).
+[2026-10-19 20:00:03] Pushing synced events to Firebase Realtime Database...
+[2026-10-19 20:00:03] Firebase moodleEvents status: 200
+[2026-10-19 20:00:04] Firebase moodleLastSync status: 200
+[2026-10-19 20:00:04] Sync complete! 8 events saved locally and pushed to cloud.
+[2026-10-20 09:50:26] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-20 09:50:26] Fetching iCal feed from Moodle HUJI...
+[2026-10-20 09:50:27] Successfully downloaded 19139 bytes of iCal data.
+[2026-10-20 09:50:27] Found 48 raw VEVENT blocks in iCal.
+[2026-10-20 09:50:27] Successfully processed 11 events (after deduplication and cleaning).
+[2026-10-20 09:50:27] Pushing synced events to Firebase Realtime Database...
+[2026-10-20 09:50:27] Firebase moodleEvents status: 200
+[2026-10-20 09:50:28] Firebase moodleLastSync status: 200
+[2026-10-20 09:50:28] Sync complete! 11 events saved locally and pushed to cloud.
+[2026-10-20 20:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-20 20:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-10-20 20:00:03] Successfully downloaded 19139 bytes of iCal data.
+[2026-10-20 20:00:03] Found 48 raw VEVENT blocks in iCal.
+[2026-10-20 20:00:03] Successfully processed 11 events (after deduplication and cleaning).
+[2026-10-20 20:00:03] Pushing synced events to Firebase Realtime Database...
+[2026-10-20 20:00:03] Firebase moodleEvents status: 200
+[2026-10-20 20:00:03] Firebase moodleLastSync status: 200
+[2026-10-20 20:00:03] Sync complete! 11 events saved locally and pushed to cloud.
+[2026-10-21 12:06:04] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-21 12:06:04] Fetching iCal feed from Moodle HUJI...
+[2026-10-21 12:06:09] Sync error: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение
+[2026-10-21 20:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-21 20:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-10-21 20:00:02] Successfully downloaded 20018 bytes of iCal data.
+[2026-10-21 20:00:02] Found 50 raw VEVENT blocks in iCal.
+[2026-10-21 20:00:02] Successfully processed 12 events (after deduplication and cleaning).
+[2026-10-21 20:00:02] Pushing synced events to Firebase Realtime Database...
+[2026-10-21 20:00:03] Firebase moodleEvents status: 200
+[2026-10-21 20:00:03] Firebase moodleLastSync status: 200
+[2026-10-21 20:00:03] Sync complete! 12 events saved locally and pushed to cloud.
+[2026-10-22 09:27:35] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-22 09:27:35] Fetching iCal feed from Moodle HUJI...
+[2026-10-22 09:27:38] Successfully downloaded 20018 bytes of iCal data.
+[2026-10-22 09:27:38] Found 50 raw VEVENT blocks in iCal.
+[2026-10-22 09:27:38] Successfully processed 12 events (after deduplication and cleaning).
+[2026-10-22 09:27:38] Pushing synced events to Firebase Realtime Database...
+[2026-10-22 09:27:38] Firebase moodleEvents status: 200
+[2026-10-22 09:27:39] Firebase moodleLastSync status: 200
+[2026-10-22 09:27:39] Sync complete! 12 events saved locally and pushed to cloud.
+[2026-10-22 21:05:38] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-22 21:05:38] Fetching iCal feed from Moodle HUJI...
+[2026-10-22 21:05:39] Successfully downloaded 20632 bytes of iCal data.
+[2026-10-22 21:05:39] Found 52 raw VEVENT blocks in iCal.
+[2026-10-22 21:05:39] Successfully processed 13 events (after deduplication and cleaning).
+[2026-10-22 21:05:39] Pushing synced events to Firebase Realtime Database...
+[2026-10-22 21:05:39] Firebase moodleEvents status: 200
+[2026-10-22 21:05:39] Firebase moodleLastSync status: 200
+[2026-10-22 21:05:39] Sync complete! 13 events saved locally and pushed to cloud.
+[2026-10-23 13:52:09] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-23 13:52:09] Fetching iCal feed from Moodle HUJI...
+[2026-10-23 13:52:10] Successfully downloaded 19674 bytes of iCal data.
+[2026-10-23 13:52:10] Found 51 raw VEVENT blocks in iCal.
+[2026-10-23 13:52:10] Successfully processed 13 events (after deduplication and cleaning).
+[2026-10-23 13:52:10] Pushing synced events to Firebase Realtime Database...
+[2026-10-23 13:52:10] Firebase moodleEvents status: 200
+[2026-10-23 13:52:11] Firebase moodleLastSync status: 200
+[2026-10-23 13:52:11] Sync complete! 13 events saved locally and pushed to cloud.
+[2026-10-23 20:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-23 20:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-10-23 20:00:02] Sync error: <urlopen error [Errno 11001] getaddrinfo failed>
+[2026-10-24 09:28:09] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-24 09:28:09] Fetching iCal feed from Moodle HUJI...
+[2026-10-24 09:28:09] Sync error: <urlopen error [Errno 11001] getaddrinfo failed>
+[2026-10-25 13:00:52] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-25 13:00:52] Fetching iCal feed from Moodle HUJI...
+[2026-10-25 13:00:53] Successfully downloaded 18627 bytes of iCal data.
+[2026-10-25 13:00:53] Found 49 raw VEVENT blocks in iCal.
+[2026-10-25 13:00:53] Successfully processed 13 events (after deduplication and cleaning).
+[2026-10-25 13:00:53] Pushing synced events to Firebase Realtime Database...
+[2026-10-25 13:00:53] Firebase moodleEvents status: 200
+[2026-10-25 13:00:53] Firebase moodleLastSync status: 200
+[2026-10-25 13:00:53] Sync complete! 13 events saved locally and pushed to cloud.
+[2026-10-25 19:38:41] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-25 19:38:41] Fetching iCal feed from Moodle HUJI...
+[2026-10-25 19:38:51] Successfully downloaded 20367 bytes of iCal data.
+[2026-10-25 19:38:51] Found 53 raw VEVENT blocks in iCal.
+[2026-10-25 19:38:51] Successfully processed 15 events (after deduplication and cleaning).
+[2026-10-25 19:38:51] Pushing synced events to Firebase Realtime Database...
+[2026-10-25 19:38:51] Firebase moodleEvents status: 200
+[2026-10-25 19:38:51] Firebase moodleLastSync status: 200
+[2026-10-25 19:38:51] Sync complete! 15 events saved locally and pushed to cloud.
+[2026-10-26 12:24:46] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-26 12:24:46] Fetching iCal feed from Moodle HUJI...
+[2026-10-26 12:24:47] Successfully downloaded 19640 bytes of iCal data.
+[2026-10-26 12:24:47] Found 51 raw VEVENT blocks in iCal.
+[2026-10-26 12:24:47] Successfully processed 14 events (after deduplication and cleaning).
+[2026-10-26 12:24:47] Pushing synced events to Firebase Realtime Database...
+[2026-10-26 12:24:48] Firebase moodleEvents status: 200
+[2026-10-26 12:24:48] Firebase moodleLastSync status: 200
+[2026-10-26 12:24:48] Sync complete! 14 events saved locally and pushed to cloud.
+[2026-10-26 19:15:07] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-26 19:15:07] Fetching iCal feed from Moodle HUJI...
+[2026-10-26 19:15:07] Sync error: <urlopen error [Errno 11001] getaddrinfo failed>
+[2026-10-27 07:43:39] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-27 07:43:39] Fetching iCal feed from Moodle HUJI...
+[2026-10-27 07:43:39] Successfully downloaded 20803 bytes of iCal data.
+[2026-10-27 07:43:39] Found 54 raw VEVENT blocks in iCal.
+[2026-10-27 07:43:39] Successfully processed 16 events (after deduplication and cleaning).
+[2026-10-27 07:43:39] Pushing synced events to Firebase Realtime Database...
+[2026-10-27 07:43:40] Firebase moodleEvents status: 200
+[2026-10-27 07:43:40] Firebase moodleLastSync status: 200
+[2026-10-27 07:43:40] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-10-27 19:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-27 19:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-10-27 19:00:03] Successfully downloaded 20227 bytes of iCal data.
+[2026-10-27 19:00:03] Found 53 raw VEVENT blocks in iCal.
+[2026-10-27 19:00:03] Successfully processed 15 events (after deduplication and cleaning).
+[2026-10-27 19:00:03] Pushing synced events to Firebase Realtime Database...
+[2026-10-27 19:00:04] Firebase moodleEvents status: 200
+[2026-10-27 19:00:04] Firebase moodleLastSync status: 200
+[2026-10-27 19:00:04] Sync complete! 15 events saved locally and pushed to cloud.
+[2026-10-28 11:13:37] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-28 11:13:37] Fetching iCal feed from Moodle HUJI...
+[2026-10-28 11:13:41] Sync error: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение
+[2026-10-29 08:54:41] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-29 08:54:41] Fetching iCal feed from Moodle HUJI...
+[2026-10-29 08:54:41] Successfully downloaded 19721 bytes of iCal data.
+[2026-10-29 08:54:41] Found 51 raw VEVENT blocks in iCal.
+[2026-10-29 08:54:41] Successfully processed 14 events (after deduplication and cleaning).
+[2026-10-29 08:54:41] Pushing synced events to Firebase Realtime Database...
+[2026-10-29 08:54:42] Firebase moodleEvents status: 200
+[2026-10-29 08:54:42] Firebase moodleLastSync status: 200
+[2026-10-29 08:54:42] Sync complete! 14 events saved locally and pushed to cloud.
+[2026-10-30 12:14:05] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-30 12:14:05] Fetching iCal feed from Moodle HUJI...
+[2026-10-30 12:14:05] Sync error: <urlopen error [Errno 11001] getaddrinfo failed>
+[2026-10-30 19:11:10] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-30 19:11:10] Fetching iCal feed from Moodle HUJI...
+[2026-10-30 19:11:11] Successfully downloaded 19674 bytes of iCal data.
+[2026-10-30 19:11:11] Found 51 raw VEVENT blocks in iCal.
+[2026-10-30 19:11:11] Successfully processed 16 events (after deduplication and cleaning).
+[2026-10-30 19:11:11] Pushing synced events to Firebase Realtime Database...
+[2026-10-30 19:11:11] Firebase moodleEvents status: 200
+[2026-10-30 19:11:11] Firebase moodleLastSync status: 200
+[2026-10-30 19:11:11] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-10-31 09:07:33] --- Starting HUJI Moodle Calendar Sync ---
+[2026-10-31 09:07:33] Fetching iCal feed from Moodle HUJI...
+[2026-10-31 09:07:33] Successfully downloaded 20588 bytes of iCal data.
+[2026-10-31 09:07:33] Found 52 raw VEVENT blocks in iCal.
+[2026-10-31 09:07:33] Successfully processed 16 events (after deduplication and cleaning).
+[2026-10-31 09:07:33] Pushing synced events to Firebase Realtime Database...
+[2026-10-31 09:07:34] Firebase moodleEvents status: 200
+[2026-10-31 09:07:34] Firebase moodleLastSync status: 200
+[2026-10-31 09:07:34] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-01 08:45:14] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-01 08:45:14] Fetching iCal feed from Moodle HUJI...
+[2026-11-01 08:45:15] Successfully downloaded 20277 bytes of iCal data.
+[2026-11-01 08:45:15] Found 51 raw VEVENT blocks in iCal.
+[2026-11-01 08:45:15] Successfully processed 16 events (after deduplication and cleaning).
+[2026-11-01 08:45:15] Pushing synced events to Firebase Realtime Database...
+[2026-11-01 08:45:15] Firebase moodleEvents status: 200
+[2026-11-01 08:45:15] Firebase moodleLastSync status: 200
+[2026-11-01 08:45:15] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-01 20:22:26] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-01 20:22:26] Fetching iCal feed from Moodle HUJI...
+[2026-11-01 20:22:27] Successfully downloaded 20610 bytes of iCal data.
+[2026-11-01 20:22:27] Found 52 raw VEVENT blocks in iCal.
+[2026-11-01 20:22:27] Successfully processed 17 events (after deduplication and cleaning).
+[2026-11-01 20:22:27] Pushing synced events to Firebase Realtime Database...
+[2026-11-01 20:22:28] Firebase moodleEvents status: 200
+[2026-11-01 20:22:28] Firebase moodleLastSync status: 200
+[2026-11-01 20:22:28] Sync complete! 17 events saved locally and pushed to cloud.
+[2026-11-02 08:03:34] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-02 08:03:34] Fetching iCal feed from Moodle HUJI...
+[2026-11-02 08:03:39] Sync error: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение
+[2026-11-03 09:56:07] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-03 09:56:07] Fetching iCal feed from Moodle HUJI...
+[2026-11-03 09:56:08] Successfully downloaded 20382 bytes of iCal data.
+[2026-11-03 09:56:08] Found 51 raw VEVENT blocks in iCal.
+[2026-11-03 09:56:08] Successfully processed 17 events (after deduplication and cleaning).
+[2026-11-03 09:56:08] Pushing synced events to Firebase Realtime Database...
+[2026-11-03 09:56:08] Firebase moodleEvents status: 200
+[2026-11-03 09:56:08] Firebase moodleLastSync status: 200
+[2026-11-03 09:56:08] Sync complete! 17 events saved locally and pushed to cloud.
+[2026-11-03 20:01:40] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-03 20:01:40] Fetching iCal feed from Moodle HUJI...
+[2026-11-03 20:01:41] Successfully downloaded 19806 bytes of iCal data.
+[2026-11-03 20:01:41] Found 50 raw VEVENT blocks in iCal.
+[2026-11-03 20:01:41] Successfully processed 16 events (after deduplication and cleaning).
+[2026-11-03 20:01:41] Pushing synced events to Firebase Realtime Database...
+[2026-11-03 20:01:41] Firebase moodleEvents status: 200
+[2026-11-03 20:01:42] Firebase moodleLastSync status: 200
+[2026-11-03 20:01:42] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-05 11:29:56] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-05 11:29:56] Fetching iCal feed from Moodle HUJI...
+[2026-11-05 11:29:57] Successfully downloaded 18672 bytes of iCal data.
+[2026-11-05 11:29:57] Found 49 raw VEVENT blocks in iCal.
+[2026-11-05 11:29:57] Successfully processed 15 events (after deduplication and cleaning).
+[2026-11-05 11:29:57] Pushing synced events to Firebase Realtime Database...
+[2026-11-05 11:29:57] Firebase moodleEvents status: 200
+[2026-11-05 11:29:58] Firebase moodleLastSync status: 200
+[2026-11-05 11:29:58] Sync complete! 15 events saved locally and pushed to cloud.
+[2026-11-06 17:44:23] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-06 17:44:23] Fetching iCal feed from Moodle HUJI...
+[2026-11-06 17:44:24] Successfully downloaded 17319 bytes of iCal data.
+[2026-11-06 17:44:24] Found 47 raw VEVENT blocks in iCal.
+[2026-11-06 17:44:24] Successfully processed 16 events (after deduplication and cleaning).
+[2026-11-06 17:44:24] Pushing synced events to Firebase Realtime Database...
+[2026-11-06 17:44:24] Firebase moodleEvents status: 200
+[2026-11-06 17:44:24] Firebase moodleLastSync status: 200
+[2026-11-06 17:44:24] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-06 19:00:03] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-06 19:00:03] Fetching iCal feed from Moodle HUJI...
+[2026-11-06 19:00:03] Successfully downloaded 17319 bytes of iCal data.
+[2026-11-06 19:00:03] Found 47 raw VEVENT blocks in iCal.
+[2026-11-06 19:00:04] Successfully processed 16 events (after deduplication and cleaning).
+[2026-11-06 19:00:04] Pushing synced events to Firebase Realtime Database...
+[2026-11-06 19:00:04] Firebase moodleEvents status: 200
+[2026-11-06 19:00:04] Firebase moodleLastSync status: 200
+[2026-11-06 19:00:04] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-07 10:01:15] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-07 10:01:15] Fetching iCal feed from Moodle HUJI...
+[2026-11-07 10:01:16] Successfully downloaded 15759 bytes of iCal data.
+[2026-11-07 10:01:16] Found 43 raw VEVENT blocks in iCal.
+[2026-11-07 10:01:17] Successfully processed 14 events (after deduplication and cleaning).
+[2026-11-07 10:01:17] Pushing synced events to Firebase Realtime Database...
+[2026-11-07 10:01:17] Firebase moodleEvents status: 200
+[2026-11-07 10:01:17] Firebase moodleLastSync status: 200
+[2026-11-07 10:01:17] Sync complete! 14 events saved locally and pushed to cloud.
+[2026-11-08 12:20:43] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-08 12:20:43] Fetching iCal feed from Moodle HUJI...
+[2026-11-08 12:20:47] Sync error: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение
+[2026-11-08 19:00:03] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-08 19:00:03] Fetching iCal feed from Moodle HUJI...
+[2026-11-08 19:00:09] Sync error: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение
+[2026-11-09 07:46:46] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-09 07:46:46] Fetching iCal feed from Moodle HUJI...
+[2026-11-09 07:46:46] Successfully downloaded 17111 bytes of iCal data.
+[2026-11-09 07:46:46] Found 46 raw VEVENT blocks in iCal.
+[2026-11-09 07:46:46] Successfully processed 15 events (after deduplication and cleaning).
+[2026-11-09 07:46:46] Pushing synced events to Firebase Realtime Database...
+[2026-11-09 07:46:46] Firebase moodleEvents status: 200
+[2026-11-09 07:46:47] Firebase moodleLastSync status: 200
+[2026-11-09 07:46:47] Sync complete! 15 events saved locally and pushed to cloud.
+[2026-11-09 19:00:03] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-09 19:00:03] Fetching iCal feed from Moodle HUJI...
+[2026-11-09 19:00:04] Successfully downloaded 16800 bytes of iCal data.
+[2026-11-09 19:00:04] Found 45 raw VEVENT blocks in iCal.
+[2026-11-09 19:00:04] Successfully processed 15 events (after deduplication and cleaning).
+[2026-11-09 19:00:04] Pushing synced events to Firebase Realtime Database...
+[2026-11-09 19:00:04] Firebase moodleEvents status: 200
+[2026-11-09 19:00:04] Firebase moodleLastSync status: 200
+[2026-11-09 19:00:04] Sync complete! 15 events saved locally and pushed to cloud.
+[2026-11-10 09:59:14] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-10 09:59:14] Fetching iCal feed from Moodle HUJI...
+[2026-11-10 09:59:14] Sync error: <urlopen error [Errno 11001] getaddrinfo failed>
+[2026-11-10 20:03:53] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-10 20:03:53] Fetching iCal feed from Moodle HUJI...
+[2026-11-10 20:03:53] Successfully downloaded 18066 bytes of iCal data.
+[2026-11-10 20:03:53] Found 48 raw VEVENT blocks in iCal.
+[2026-11-10 20:03:53] Successfully processed 17 events (after deduplication and cleaning).
+[2026-11-10 20:03:53] Pushing synced events to Firebase Realtime Database...
+[2026-11-10 20:03:54] Firebase moodleEvents status: 200
+[2026-11-10 20:03:54] Firebase moodleLastSync status: 200
+[2026-11-10 20:03:54] Sync complete! 17 events saved locally and pushed to cloud.
+[2026-11-11 09:03:55] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-11 09:03:55] Fetching iCal feed from Moodle HUJI...
+[2026-11-11 09:03:56] Successfully downloaded 17490 bytes of iCal data.
+[2026-11-11 09:03:56] Found 47 raw VEVENT blocks in iCal.
+[2026-11-11 09:03:56] Successfully processed 16 events (after deduplication and cleaning).
+[2026-11-11 09:03:56] Pushing synced events to Firebase Realtime Database...
+[2026-11-11 09:03:56] Firebase moodleEvents status: 200
+[2026-11-11 09:03:57] Firebase moodleLastSync status: 200
+[2026-11-11 09:03:57] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-12 10:22:30] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-12 10:22:30] Fetching iCal feed from Moodle HUJI...
+[2026-11-12 10:22:32] Successfully downloaded 18066 bytes of iCal data.
+[2026-11-12 10:22:32] Found 48 raw VEVENT blocks in iCal.
+[2026-11-12 10:22:32] Successfully processed 17 events (after deduplication and cleaning).
+[2026-11-12 10:22:32] Pushing synced events to Firebase Realtime Database...
+[2026-11-12 10:22:34] Firebase moodleEvents status: 200
+[2026-11-12 10:22:35] Firebase moodleLastSync status: 200
+[2026-11-12 10:22:35] Sync complete! 17 events saved locally and pushed to cloud.
+[2026-11-12 19:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-12 19:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-11-12 19:00:03] Successfully downloaded 18369 bytes of iCal data.
+[2026-11-12 19:00:03] Found 49 raw VEVENT blocks in iCal.
+[2026-11-12 19:00:03] Successfully processed 18 events (after deduplication and cleaning).
+[2026-11-12 19:00:03] Pushing synced events to Firebase Realtime Database...
+[2026-11-12 19:00:03] Firebase moodleEvents status: 200
+[2026-11-12 19:00:03] Firebase moodleLastSync status: 200
+[2026-11-12 19:00:03] Sync complete! 18 events saved locally and pushed to cloud.
+[2026-11-13 08:27:04] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-13 08:27:04] Fetching iCal feed from Moodle HUJI...
+[2026-11-13 08:27:06] Successfully downloaded 18369 bytes of iCal data.
+[2026-11-13 08:27:06] Found 49 raw VEVENT blocks in iCal.
+[2026-11-13 08:27:06] Successfully processed 18 events (after deduplication and cleaning).
+[2026-11-13 08:27:06] Pushing synced events to Firebase Realtime Database...
+[2026-11-13 08:27:06] Firebase moodleEvents status: 200
+[2026-11-13 08:27:06] Firebase moodleLastSync status: 200
+[2026-11-13 08:27:06] Sync complete! 18 events saved locally and pushed to cloud.
+[2026-11-13 19:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-13 19:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-11-13 19:00:03] Successfully downloaded 16953 bytes of iCal data.
+[2026-11-13 19:00:03] Found 45 raw VEVENT blocks in iCal.
+[2026-11-13 19:00:03] Successfully processed 18 events (after deduplication and cleaning).
+[2026-11-13 19:00:03] Pushing synced events to Firebase Realtime Database...
+[2026-11-13 19:00:03] Firebase moodleEvents status: 200
+[2026-11-13 19:00:03] Firebase moodleLastSync status: 200
+[2026-11-13 19:00:03] Sync complete! 18 events saved locally and pushed to cloud.
+[2026-11-14 11:11:41] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-14 11:11:41] Fetching iCal feed from Moodle HUJI...
+[2026-11-14 11:11:42] Successfully downloaded 14546 bytes of iCal data.
+[2026-11-14 11:11:42] Found 39 raw VEVENT blocks in iCal.
+[2026-11-14 11:11:42] Successfully processed 14 events (after deduplication and cleaning).
+[2026-11-14 11:11:42] Pushing synced events to Firebase Realtime Database...
+[2026-11-14 11:11:42] Firebase moodleEvents status: 200
+[2026-11-14 11:11:42] Firebase moodleLastSync status: 200
+[2026-11-14 11:11:42] Sync complete! 14 events saved locally and pushed to cloud.
+[2026-11-14 23:54:50] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-14 23:54:50] Fetching iCal feed from Moodle HUJI...
+[2026-11-14 23:54:50] Successfully downloaded 16050 bytes of iCal data.
+[2026-11-14 23:54:50] Found 42 raw VEVENT blocks in iCal.
+[2026-11-14 23:54:50] Successfully processed 16 events (after deduplication and cleaning).
+[2026-11-14 23:54:50] Pushing synced events to Firebase Realtime Database...
+[2026-11-14 23:54:51] Firebase moodleEvents status: 200
+[2026-11-14 23:54:51] Firebase moodleLastSync status: 200
+[2026-11-14 23:54:51] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-15 10:02:38] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-15 10:02:38] Fetching iCal feed from Moodle HUJI...
+[2026-11-15 10:02:39] Successfully downloaded 16050 bytes of iCal data.
+[2026-11-15 10:02:39] Found 42 raw VEVENT blocks in iCal.
+[2026-11-15 10:02:39] Successfully processed 16 events (after deduplication and cleaning).
+[2026-11-15 10:02:39] Pushing synced events to Firebase Realtime Database...
+[2026-11-15 10:02:41] Firebase moodleEvents status: 200
+[2026-11-15 10:02:42] Firebase moodleLastSync status: 200
+[2026-11-15 10:02:42] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-15 19:29:55] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-15 19:29:55] Fetching iCal feed from Moodle HUJI...
+[2026-11-15 19:29:56] Successfully downloaded 15747 bytes of iCal data.
+[2026-11-15 19:29:56] Found 41 raw VEVENT blocks in iCal.
+[2026-11-15 19:29:56] Successfully processed 16 events (after deduplication and cleaning).
+[2026-11-15 19:29:56] Pushing synced events to Firebase Realtime Database...
+[2026-11-15 19:29:57] Firebase moodleEvents status: 200
+[2026-11-15 19:29:57] Firebase moodleLastSync status: 200
+[2026-11-15 19:29:57] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-16 09:56:41] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-16 09:56:41] Fetching iCal feed from Moodle HUJI...
+[2026-11-16 09:56:42] Successfully downloaded 15210 bytes of iCal data.
+[2026-11-16 09:56:42] Found 39 raw VEVENT blocks in iCal.
+[2026-11-16 09:56:42] Successfully processed 15 events (after deduplication and cleaning).
+[2026-11-16 09:56:42] Pushing synced events to Firebase Realtime Database...
+[2026-11-16 09:56:43] Firebase moodleEvents status: 200
+[2026-11-16 09:56:43] Firebase moodleLastSync status: 200
+[2026-11-16 09:56:43] Sync complete! 15 events saved locally and pushed to cloud.
+[2026-11-16 19:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-16 19:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-11-16 19:00:03] Successfully downloaded 15535 bytes of iCal data.
+[2026-11-16 19:00:03] Found 40 raw VEVENT blocks in iCal.
+[2026-11-16 19:00:03] Successfully processed 16 events (after deduplication and cleaning).
+[2026-11-16 19:00:03] Pushing synced events to Firebase Realtime Database...
+[2026-11-16 19:00:03] Firebase moodleEvents status: 200
+[2026-11-16 19:00:04] Firebase moodleLastSync status: 200
+[2026-11-16 19:00:04] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-17 09:54:16] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-17 09:54:16] Fetching iCal feed from Moodle HUJI...
+[2026-11-17 09:54:17] Successfully downloaded 16805 bytes of iCal data.
+[2026-11-17 09:54:17] Found 42 raw VEVENT blocks in iCal.
+[2026-11-17 09:54:17] Successfully processed 17 events (after deduplication and cleaning).
+[2026-11-17 09:54:17] Pushing synced events to Firebase Realtime Database...
+[2026-11-17 09:54:17] Firebase moodleEvents status: 200
+[2026-11-17 09:54:17] Firebase moodleLastSync status: 200
+[2026-11-17 09:54:17] Sync complete! 17 events saved locally and pushed to cloud.
+[2026-11-17 19:12:42] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-17 19:12:42] Fetching iCal feed from Moodle HUJI...
+[2026-11-17 19:12:43] Successfully downloaded 16805 bytes of iCal data.
+[2026-11-17 19:12:43] Found 42 raw VEVENT blocks in iCal.
+[2026-11-17 19:12:43] Successfully processed 17 events (after deduplication and cleaning).
+[2026-11-17 19:12:43] Pushing synced events to Firebase Realtime Database...
+[2026-11-17 19:12:43] Firebase moodleEvents status: 200
+[2026-11-17 19:12:43] Firebase moodleLastSync status: 200
+[2026-11-17 19:12:43] Sync complete! 17 events saved locally and pushed to cloud.
+[2026-11-18 09:19:59] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-18 09:19:59] Fetching iCal feed from Moodle HUJI...
+[2026-11-18 09:20:00] Successfully downloaded 14548 bytes of iCal data.
+[2026-11-18 09:20:00] Found 38 raw VEVENT blocks in iCal.
+[2026-11-18 09:20:00] Successfully processed 13 events (after deduplication and cleaning).
+[2026-11-18 09:20:00] Pushing synced events to Firebase Realtime Database...
+[2026-11-18 09:20:00] Firebase moodleEvents status: 200
+[2026-11-18 09:20:00] Firebase moodleLastSync status: 200
+[2026-11-18 09:20:00] Sync complete! 13 events saved locally and pushed to cloud.
+[2026-11-18 19:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-18 19:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-11-18 19:00:03] Successfully downloaded 15471 bytes of iCal data.
+[2026-11-18 19:00:03] Found 40 raw VEVENT blocks in iCal.
+[2026-11-18 19:00:03] Successfully processed 15 events (after deduplication and cleaning).
+[2026-11-18 19:00:03] Pushing synced events to Firebase Realtime Database...
+[2026-11-18 19:00:04] Firebase moodleEvents status: 200
+[2026-11-18 19:00:04] Firebase moodleLastSync status: 200
+[2026-11-18 19:00:04] Sync complete! 15 events saved locally and pushed to cloud.
+[2026-11-19 10:42:49] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-19 10:42:49] Fetching iCal feed from Moodle HUJI...
+[2026-11-19 10:42:53] Sync error: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение
+[2026-11-19 19:00:02] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-19 19:00:02] Fetching iCal feed from Moodle HUJI...
+[2026-11-19 19:00:03] Successfully downloaded 15774 bytes of iCal data.
+[2026-11-19 19:00:03] Found 41 raw VEVENT blocks in iCal.
+[2026-11-19 19:00:03] Successfully processed 16 events (after deduplication and cleaning).
+[2026-11-19 19:00:03] Pushing synced events to Firebase Realtime Database...
+[2026-11-19 19:00:03] Firebase moodleEvents status: 200
+[2026-11-19 19:00:03] Firebase moodleLastSync status: 200
+[2026-11-19 19:00:03] Sync complete! 16 events saved locally and pushed to cloud.
+[2026-11-19 21:21:24] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-19 21:21:24] Fetching iCal feed from Moodle HUJI...
+[2026-11-19 21:21:25] Successfully downloaded 15774 bytes of iCal data.
+[2026-11-19 21:21:25] Fetching iCal feed from Moodle HUJI...
+[2026-11-19 21:21:25] Successfully downloaded 17975 bytes of iCal data.
+[2026-11-19 21:21:25] Fetching iCal feed from Moodle HUJI...
+[2026-11-19 21:21:26] Successfully downloaded 23772 bytes of iCal data.
+[2026-11-19 21:21:26] Found 73 raw VEVENT blocks in iCal.
+[2026-11-19 21:21:26] Successfully processed 33 events (after deduplication and cleaning).
+[2026-11-19 21:21:26] Merged total: 43 events (with preserved semester history).
+[2026-11-19 21:21:26] Pushing synced events to Firebase Realtime Database...
+[2026-11-19 21:21:26] Firebase moodleEvents status: 200
+[2026-11-19 21:21:26] Firebase moodleLastSync status: 200
+[2026-11-19 21:21:26] Sync complete! 43 events saved locally and pushed to cloud.
+[2026-11-19 21:27:23] --- Starting HUJI Moodle Calendar Sync ---
+[2026-11-19 21:27:23] Fetching iCal feed from Moodle HUJI...
+[2026-11-19 21:27:24] Successfully downloaded 15774 bytes of iCal data.
+[2026-11-19 21:27:24] Fetching iCal feed from Moodle HUJI...
+[2026-11-19 21:27:25] Successfully downloaded 17975 bytes of iCal data.
+[2026-11-19 21:27:25] Fetching iCal feed from Moodle HUJI...
+[2026-11-19 21:27:25] Successfully downloaded 23772 bytes of iCal data.
+[2026-11-19 21:27:25] Found 73 raw VEVENT blocks in iCal.
+[2026-11-19 21:27:25] Successfully processed 33 events (after deduplication and cleaning).
+[2026-11-19 21:27:25] Merged total: 43 events (with preserved semester history).
+[2026-11-19 21:27:25] Pushing synced events to Firebase Realtime Database...
+[2026-11-19 21:27:26] Firebase moodleEvents status: 200
+[2026-11-19 21:27:26] Firebase moodleLastSync status: 200
+[2026-11-19 21:27:26] Sync complete! 43 events saved locally and pushed to cloud.
