@@ -86,11 +86,11 @@ svg.i{width:1.2em;height:1.2em;flex:none;stroke:currentColor;fill:none;stroke-wi
 /* ---------- header / nav ---------- */
 header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);transition:background .2s,border-color .2s}
 .bar{max-width:1120px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 24px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:1rem;letter-spacing:-.015em;flex-shrink:0}
-.brand .logo-img{width:28px;height:28px;border-radius:7px;object-fit:contain;flex-shrink:0}
-.brand small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;letter-spacing:0}
-.brand span{white-space:nowrap}
 .header-actions{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
+header nav{order:1}
+.header-actions{order:2}
+button.pill{border:0;font:inherit;font-size:.76rem;font-weight:500;cursor:pointer}
+button.pill:hover{background:var(--card2)}
 .theme-toggle,.pwa-install-btn,.cloud-status-btn,.moodle-status-btn,.search-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;color:var(--muted);padding:7px 10px;border-radius:9px;font:inherit;font-size:.8rem;font-weight:500;cursor:pointer;transition:background .15s,color .15s}
 .theme-toggle:hover,.cloud-status-btn:hover,.moodle-status-btn:hover,.search-btn:hover{background:var(--card2);color:var(--text)}
 .pwa-install-btn{color:var(--text);box-shadow:inset 0 0 0 1px var(--line-strong)}
@@ -505,11 +505,7 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
   body{font-size:15px}
   header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
   .bar{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:nowrap;gap:4px}
-  .brand{font-size:.95rem;gap:8px;min-width:0;flex-shrink:1}
-  .brand .logo-img{width:24px;height:24px;border-radius:6px}
-  .brand small{display:none}
-  .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
-  .header-actions{display:flex;align-items:center;gap:0;flex-shrink:0;margin-inline-start:auto}
+  .header-actions{display:flex;align-items:center;justify-content:space-between;gap:0;width:100%;margin-inline-start:0}
   .moodle-status-btn,.cloud-status-btn,.pwa-install-btn,.search-btn,.theme-toggle{padding:7px 6px;font-size:.72rem;flex-shrink:0;border-radius:8px;gap:4px}
   .cloud-status-btn .cloud-txt{display:none}
   .pwa-install-btn{padding:3px 9px;box-shadow:inset 0 0 0 1px var(--line-strong);margin-inline:2px}
@@ -626,9 +622,8 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
 
 @media (min-width:1100px){
   .bar{flex-wrap:nowrap}
-  .brand{order:1}
-  header nav{order:2;margin-inline:auto}
-  .header-actions{order:3;margin-inline-start:0}
+  header nav{order:1}
+  .header-actions{order:2;margin-inline-start:auto}
 }
 @media (min-width:681px){
   .sched-wrap{display:block}
@@ -662,7 +657,6 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
 
 <header>
   <div class="bar">
-    <div class="brand"><img src="icon.svg" alt="" class="logo-img" width="30" height="30"><div><span>הסמסטר שלי</span><small>הנדסת חשמל · סמסטר א׳ תשפ״ז</small></div></div>
     <div class="header-actions">
       <button class="moodle-status-btn" id="moodleStatusBtn" title="סנכרון יומן Moodle (בדיקה אוטומטית פעמיים ביממה)" onclick="openMoodleModal()"><span class="moodle-dot synced" id="moodleDot"></span><span class="cloud-txt" id="moodleStatusTxt">Moodle</span></button>
       <button class="cloud-status-btn" id="cloudStatusBtn" title="סטטוס סנכרון Firebase (ענף מבודד huji_study_app)" onclick="openCloudModal()"><span class="cloud-dot" id="cloudDot"></span><span class="cloud-txt" id="cloudStatusTxt">סנכרון ענן</span></button>
@@ -1035,7 +1029,7 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
       </div>
       <div style="display:flex;justify-content:space-between">
         <span class="muted">הגנת מידע:</span>
-        <span style="color:var(--ok);font-weight:600">שאר בסיס הנתונים מוגן לחלוטין ✓</span>
+        <span style="color:var(--text-sec);font-weight:600">שאר בסיס הנתונים מוגן לחלוטין ✓</span>
       </div>
       <div style="display:flex;justify-content:space-between">
         <span class="muted">סנכרון אחרון:</span>
@@ -1074,7 +1068,7 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
       </div>
       <div style="display:flex;justify-content:space-between">
         <span class="muted">בדיקה אוטומטית:</span>
-        <span style="color:var(--ok);font-weight:600">פעמיים ביממה (בוקר 08:00 / ערב 20:00) ✓</span>
+        <span style="color:var(--text-sec);font-weight:600">פעמיים ביממה (בוקר 08:00 / ערב 20:00) ✓</span>
       </div>
       <div style="display:flex;justify-content:space-between">
         <span class="muted">סנכרון אחרון:</span>
