@@ -93,7 +93,8 @@ button.pill{border:0;font:inherit;font-size:.76rem;font-weight:500;cursor:pointe
 button.pill:hover{background:var(--card2)}
 .theme-toggle,.pwa-install-btn,.cloud-status-btn,.moodle-status-btn,.search-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;color:var(--muted);padding:7px 10px;border-radius:9px;font:inherit;font-size:.8rem;font-weight:500;cursor:pointer;transition:background .15s,color .15s}
 .theme-toggle:hover,.cloud-status-btn:hover,.moodle-status-btn:hover,.search-btn:hover{background:var(--card2);color:var(--text)}
-.pwa-install-btn{color:var(--text);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.pwa-install-btn{color:var(--text);font-weight:600}
+@media (min-width:681px){.pwa-install-btn{display:none !important}}
 .pwa-install-btn:hover{background:var(--card2)}
 .pwa-install-btn.installed{display:none}
 .cloud-dot,.moodle-dot{width:6px;height:6px;border-radius:50%;background:var(--dim);display:inline-block;transition:background .2s;flex-shrink:0}
@@ -183,6 +184,7 @@ ul.clean li{margin:4px 0}
 .ev-desc-body a{color:var(--text);text-decoration:underline}
 .completed-tasks-box{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .completed-tasks-box>summary{font-size:.82rem;padding:2px}
+.overdue-tasks-box .t-urg.overdue{display:none}
 .completed-tasks-list{margin-top:8px;display:flex;flex-direction:column}
 .t-urg{font-size:.68rem;padding:0 7px;border-radius:999px;font-weight:600}
 .t-urg.today{color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
@@ -212,14 +214,23 @@ ul.clean li{margin:4px 0}
 .sched .cell{border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
 .sched .cell.half{border-top:1px dashed var(--line)}
 .sched .cell.todaycol{background:var(--today-col)}
-.blk{margin:2px 4px;border-radius:9px;padding:6px 9px;font-size:.78rem;overflow:hidden;z-index:1;cursor:pointer;transition:background .15s;
-  background:var(--card2);border-inline-start:3px solid var(--c)}
-.blk:hover{z-index:3;background:color-mix(in srgb,var(--text) 10%,var(--card))}
+.blk{margin:2px 4px;border-radius:9px;padding:6px 9px;font-size:.78rem;overflow:hidden;z-index:1;cursor:pointer;transition:background-color .15s;
+  background-color:var(--card2)}
+.blk:hover{z-index:3;background-color:color-mix(in srgb,var(--text) 13%,var(--card))}
 .blk b{display:block;font-size:.84rem;line-height:1.25;font-weight:600}
 .blk .meta{color:var(--muted);font-size:.7rem;line-height:1.35}
-.blk.lecture{background:color-mix(in srgb,var(--text) 9%,var(--card))}
-.blk.tirgul{background:color-mix(in srgb,var(--text) 4.5%,var(--card))}
-.blk.workshop{background:transparent;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.blk.lecture{background-color:color-mix(in srgb,var(--text) 9%,var(--card))}
+.blk.tirgul{background-color:color-mix(in srgb,var(--text) 4.5%,var(--card))}
+.blk.workshop{background-color:transparent;box-shadow:inset 0 0 0 1px var(--line-strong)}
+/* the course is told apart by a fine texture (and the name), the type by the fill */
+:root{--tx:color-mix(in srgb,var(--text) 15%,transparent);--tx2:color-mix(in srgb,var(--text) 42%,transparent)}
+.blk.c-la{background-image:repeating-linear-gradient(135deg,var(--tx) 0 1px,transparent 1px 7px)}
+.blk.c-am{background-image:radial-gradient(var(--tx) 1.1px,transparent 1.5px);background-size:8px 8px}
+.blk.c-cs{background-image:repeating-linear-gradient(0deg,var(--tx) 0 1px,transparent 1px 6px)}
+.legend .dot{width:14px;height:14px;border-radius:4px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.legend [data-k="la"] .dot{background:repeating-linear-gradient(135deg,var(--tx2) 0 1px,transparent 1px 4px),var(--card2)}
+.legend [data-k="am"] .dot{background:radial-gradient(var(--tx2) 1px,transparent 1.4px) 0 0/5px 5px,var(--card2)}
+.legend [data-k="cs"] .dot{background:repeating-linear-gradient(0deg,var(--tx2) 0 1px,transparent 1px 4px),var(--card2)}
 .blk.now{box-shadow:0 0 0 1.5px var(--text)}
 .blk.hidden{display:none}
 .nowline{position:absolute;height:1.5px;background:var(--danger);z-index:4;pointer-events:none}
@@ -367,16 +378,18 @@ body,header,.card,.today-item,.ev,.stat,.blk,details.sec,details.sec>summary,inp
 
 /* ---------- task tracker ---------- */
 .tracker-sec{margin-top:36px}
-.eligibility-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.el-card{background:var(--card);border-radius:14px;padding:14px 16px;position:relative}
-.el-card h4{font-size:.9rem;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:6px}
-.el-card .el-bar{height:4px;background:var(--card2);border-radius:999px;overflow:hidden;margin:10px 0 8px}
-.el-card .el-fill{height:100%;background:var(--text);border-radius:999px;transition:width .3s}
-.el-card .el-stat{font-size:.76rem;color:var(--muted);display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:2px}
-.el-card .el-badge{font-size:.68rem;padding:0 7px;border-radius:999px;font-weight:600;white-space:nowrap;flex:none}
-.el-card .el-badge.ok{background:var(--text);color:var(--card)}
-.el-card .el-badge.warn{color:var(--muted);box-shadow:inset 0 0 0 1px var(--line-strong)}
-.el-card h4 span:first-child{min-width:0}
+.eligibility-grid{background:var(--card);border-radius:var(--radius);padding:2px 20px;margin-bottom:14px}
+.el-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) 3.4em 6.6em;grid-template-areas:"main bar count badge";align-items:center;gap:6px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.el-row:first-child{border-top:0}
+.el-main{grid-area:main;display:flex;flex-direction:column;min-width:0}
+.el-main b{font-size:.92rem;font-weight:600}
+.el-main span{font-size:.76rem;color:var(--muted)}
+.el-bar{grid-area:bar;height:4px;background:var(--card2);border-radius:999px;overflow:hidden}
+.el-fill{height:100%;background:var(--text);border-radius:999px;transition:width .3s}
+.el-count{grid-area:count;font-size:.86rem;font-weight:600;direction:ltr;text-align:left}
+.el-badge{grid-area:badge;justify-self:start;font-size:.7rem;padding:1px 9px;border-radius:999px;font-weight:600;white-space:nowrap;min-width:5.6em;text-align:center}
+.el-badge.ok{background:var(--text);color:var(--card)}
+.el-badge.warn{color:var(--muted);box-shadow:inset 0 0 0 1px var(--line-strong)}
 
 .task-wrap{background:var(--card);border-radius:var(--radius);padding:18px 20px}
 .task-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
@@ -495,7 +508,6 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
   .g4{grid-template-columns:repeat(2,1fr)}
   .g-dash{grid-template-columns:1fr}
   .course-grid{grid-template-columns:1fr}
-  .eligibility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cockpit-grid{grid-template-columns:repeat(2,1fr)}
   .quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}
   .q-link:nth-child(3){border-inline-start:0;padding-inline-start:0}
@@ -508,14 +520,16 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
   .header-actions{display:flex;align-items:center;justify-content:space-between;gap:0;width:100%;margin-inline-start:0}
   .moodle-status-btn,.cloud-status-btn,.pwa-install-btn,.search-btn,.theme-toggle{padding:7px 6px;font-size:.72rem;flex-shrink:0;border-radius:8px;gap:4px}
   .cloud-status-btn .cloud-txt{display:none}
-  .pwa-install-btn{padding:3px 9px;box-shadow:inset 0 0 0 1px var(--line-strong);margin-inline:2px}
+  .pwa-install-btn{margin-inline:2px}
   .search-btn .s-txt,.search-btn kbd,.theme-toggle .theme-txt{display:none}
   .quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}
   .q-link{padding:12px 12px;gap:8px}
   .q-link .q-title{font-size:.84rem}
   .q-link:nth-child(odd){border-inline-start:0;padding-inline-start:0}
   .q-link:nth-child(n+3){border-top:1px solid var(--line)}
-  .eligibility-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .eligibility-grid{padding:0 16px}
+  .el-row{grid-template-columns:minmax(0,1fr) 5.8em;grid-template-areas:"main badge" "bar count";gap:8px 14px}
+  .el-badge{justify-self:stretch}
 
   /* bottom tab bar */
   header nav{position:fixed;bottom:0;left:0;right:0;top:auto;z-index:100;height:calc(56px + env(safe-area-inset-bottom,0px));padding:0 6px env(safe-area-inset-bottom,0px);
@@ -789,9 +803,9 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
     </div>
     <div class="legend" id="legend"></div>
     <div class="type-legend">
-      <span><i style="background:color-mix(in srgb,var(--text) 9%,var(--card));border-inline-start:3px solid var(--text)"></i>הרצאה (שיעור)</span>
-      <span><i style="background:color-mix(in srgb,var(--text) 4.5%,var(--card));border-inline-start:3px solid var(--text)"></i>תרגול</span>
-      <span><i style="box-shadow:inset 0 0 0 1px var(--line-strong);border-inline-start:3px solid var(--text)"></i>סדנה / תרגול פעיל</span>
+      <span><i style="background:color-mix(in srgb,var(--text) 9%,var(--card))"></i>הרצאה (שיעור)</span>
+      <span><i style="background:color-mix(in srgb,var(--text) 4.5%,var(--card))"></i>תרגול</span>
+      <span><i style="box-shadow:inset 0 0 0 1px var(--line-strong)"></i>סדנה / תרגול פעיל</span>
       <span><i style="background:var(--danger);height:2px"></i>עכשיו</span>
     </div>
     <div class="sched-wrap"><div class="sched" id="sched"></div></div>
@@ -2017,7 +2031,7 @@ function renderSchedule(){
   }
   // legend
   $('#legend').innerHTML = Object.values(COURSES).map(C =>
-    `<span class="pill ${hidden.has(C.key) ? 'off' : ''}" data-k="${C.key}"><span class="dot" style="background:${C.color}"></span>${C.short} <span class="muted mono">${C.num}</span></span>`).join('');
+    `<span class="pill ${hidden.has(C.key) ? 'off' : ''}" data-k="${C.key}"><span class="dot"></span>${C.short} <span class="muted mono">${C.num}</span></span>`).join('');
   // mobile day list
   const daysToShow = schedDayFilter === 'all' ? [0,1,2,3,4] : [+schedDayFilter];
   $('#daylist').innerHTML = daysToShow.map(d => {
@@ -2205,7 +2219,7 @@ function showCourse(k){
       ${C.staff.map(s => { const isMail = s[2].includes('@'); return `<div class="staff-card">
         <div class="staff-info"><span class="tag staff-role">${s[0]}</span><b class="staff-name">${s[1]}</b>
           ${isMail ? `<span class="staff-mail mono" dir="ltr">${s[2]}</span>` : (s[2] ? `<span class="small muted">${s[2]}</span>` : '')}</div>
-        ${isMail ? `<div class="staff-actions"><a class="mini-btn" href="mailto:${s[2]}" title="שלח מייל">✉️</a><button class="mini-btn" onclick="copyText('${s[2]}','המייל הועתק')" title="העתק מייל"></button></div>` : ''}
+        ${isMail ? `<div class="staff-actions"><a class="mini-btn" href="mailto:${s[2]}" title="שלח מייל">מייל</a><button class="mini-btn" onclick="copyText('${s[2]}','המייל הועתק')" title="העתק מייל">העתק</button></div>` : ''}
       </div>`; }).join('')}</div>
       <div class="note" style="margin-top:12px">שעות קבלה ועדכונים שוטפים מתפרסמים ב-Moodle. ניתן לפנות למרצה ולמתרגלים במייל המופיע לעיל.</div>`, {full:true, closed:false});
 
@@ -2679,16 +2693,11 @@ function renderEligibility() {
     const extra = item.extraStat ? item.extraStat(courseList) : '';
 
     return `
-      <div class="el-card" style="--c:var(--${item.key})">
-        <h4>
-          <span>${item.name}</span>
-          <span class="el-badge ${badgeCls}">${badgeText}</span>
-        </h4>
+      <div class="el-row">
+        <div class="el-main"><b>${item.name}</b><span>${item.rule} · ${isEligible ? 'הושגה זכאות' : 'חסרים עוד ' + remaining}${extra}</span></div>
         <div class="el-bar"><div class="el-fill" style="width:${pct}%"></div></div>
-        <div class="el-stat">
-          <span>הוגשו: <b>${done}/${item.total}</b> <span class="muted">(${pct}%)${extra}</span></span>
-          <span class="small muted">${item.rule} · ${isEligible ? 'הושגה זכאות' : 'חסרים עוד ' + remaining}</span>
-        </div>
+        <span class="el-count">${done}/${item.total}</span>
+        <span class="el-badge ${badgeCls}">${badgeText}</span>
       </div>
     `;
   }).join('');
@@ -2748,7 +2757,7 @@ function renderTaskCardHTML(t, n) {
           </div>
           ${descBlock}
         </div>
-        <button class="t-del" onclick="deleteTask('${escapeHTML(t.id)}')" title="מחק מטלה"></button>
+        <button class="t-del" onclick="deleteTask('${escapeHTML(t.id)}')" title="מחק מטלה" aria-label="מחק מטלה">×</button>
       </div>
     </div>
   `;
@@ -2774,17 +2783,34 @@ function renderTasks() {
   }
 
   const n = now();
-  const openTasks = filtered.filter(t => !t.done);
+  const isOverdue = t => !!t.date && new Date(t.date + 'T' + (t.time || '23:59')) < n;
+  const openAll = filtered.filter(t => !t.done);
+  const overdueTasks = openAll.filter(isOverdue).sort((a, b) =>
+    (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '')
+  );
+  const openTasks = openAll.filter(t => !isOverdue(t));
   const doneTasks = filtered.filter(t => t.done).sort((a, b) =>
     (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '')
   );
+  // keep the groups open across re-renders (ticking a task re-draws the list)
+  const keepOverdue = !!listEl.querySelector('.overdue-tasks-box[open]');
+  const keepDone = !!listEl.querySelector('.completed-tasks-box:not(.overdue-tasks-box)[open]');
 
   let html = openTasks.length
     ? openTasks.map(t => renderTaskCardHTML(t, n)).join('')
-    : '<div class="empty" style="padding:14px 10px">כל המטלות הפתוחות הושלמו! </div>';
+    : (overdueTasks.length
+        ? '<div class="empty" style="padding:14px 10px">אין מטלות קרובות</div>'
+        : '<div class="empty" style="padding:14px 10px">כל המטלות הפתוחות הושלמו! </div>');
+
+  if (overdueTasks.length) {
+    html += `<details class="completed-tasks-box overdue-tasks-box"${keepOverdue ? ' open' : ''}>
+      <summary>עבר המועד (${overdueTasks.length})</summary>
+      <div class="completed-tasks-list">${overdueTasks.map(t => renderTaskCardHTML(t, n)).join('')}</div>
+    </details>`;
+  }
 
   if (doneTasks.length) {
-    html += `<details class="completed-tasks-box">
+    html += `<details class="completed-tasks-box"${keepDone ? ' open' : ''}>
       <summary>הושלמו (${doneTasks.length})</summary>
       <div class="completed-tasks-list">${doneTasks.map(t => renderTaskCardHTML(t, n)).join('')}</div>
     </details>`;
