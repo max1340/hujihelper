@@ -233,8 +233,6 @@ ul.clean li{margin:4px 0}
 .legend [data-k="cs"] .dot{background:repeating-linear-gradient(0deg,var(--tx2) 0 1px,transparent 1px 4px),var(--card2)}
 .blk.now{box-shadow:0 0 0 1.5px var(--text)}
 .blk.hidden{display:none}
-.nowline{position:absolute;height:1.5px;background:var(--danger);z-index:4;pointer-events:none}
-.nowline::before{content:"";position:absolute;right:-4px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--danger)}
 .daylist{display:none}
 
 /* ---------- courses ---------- */
@@ -456,7 +454,7 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
 .slot-time{flex:none;direction:ltr;font-size:.82rem;font-weight:600;color:var(--text)}
 .slot-meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.8rem;color:var(--muted);line-height:1.5}
 .slot-meta span{white-space:normal}
-.now-pill{color:var(--danger);font-size:.72rem;box-shadow:none;padding:0}
+.now-pill{color:var(--text);font-size:.72rem;font-weight:600;box-shadow:none;padding:0}
 
 /* ---------- staff ---------- */
 .staff-list{display:flex;flex-direction:column}
@@ -806,7 +804,6 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
       <span><i style="background:color-mix(in srgb,var(--text) 9%,var(--card))"></i>הרצאה (שיעור)</span>
       <span><i style="background:color-mix(in srgb,var(--text) 4.5%,var(--card))"></i>תרגול</span>
       <span><i style="box-shadow:inset 0 0 0 1px var(--line-strong)"></i>סדנה / תרגול פעיל</span>
-      <span><i style="background:var(--danger);height:2px"></i>עכשיו</span>
     </div>
     <div class="sched-wrap"><div class="sched" id="sched"></div></div>
     <div class="daylist" id="daylist"></div>
@@ -2016,19 +2013,6 @@ function renderSchedule(){
     </div>`;
   });
   g.innerHTML = html;
-  // now line
-  if (dow < 5 && h >= START && h < END) {
-    requestAnimationFrame(() => {
-      const head = g.querySelector(`.hd[style*="grid-column:${dow+2};"]`);
-      if (head && head.offsetWidth > 0) {
-        const line = document.createElement('div'); line.className = 'nowline';
-        line.style.top = (44 + (h - START) * 60) + 'px';
-        line.style.right = (g.offsetWidth - head.offsetLeft - head.offsetWidth) + 'px';
-        line.style.width = head.offsetWidth + 'px';
-        g.appendChild(line);
-      }
-    });
-  }
   // legend
   $('#legend').innerHTML = Object.values(COURSES).map(C =>
     `<span class="pill ${hidden.has(C.key) ? 'off' : ''}" data-k="${C.key}"><span class="dot"></span>${C.short} <span class="muted mono">${C.num}</span></span>`).join('');
