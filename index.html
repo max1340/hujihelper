@@ -40,17 +40,17 @@
   color-scheme:light;
 }
 [data-theme="dark"]{
-  --bg:#000000; --bg2:#141416; --card:#1c1c1e; --card2:#2c2c2e; --line:rgba(255,255,255,.1); --line-strong:rgba(255,255,255,.22);
-  --text:#f5f5f7; --text-sec:#d1d1d6; --muted:#98989d; --dim:#6e6e73;
-  --accent:#f5f5f7; --accent-hover:#e5e5ea; --accent-fg:#000000; --accent-soft:#2c2c2e; --accent-border:rgba(255,255,255,.22);
+  --bg:#000000; --bg2:#1c1c1f; --card:#262629; --card2:#38383b; --line:rgba(255,255,255,.14); --line-strong:rgba(255,255,255,.28);
+  --text:#f5f5f7; --text-sec:#dcdce0; --muted:#a8a8ad; --dim:#818187;
+  --accent:#f5f5f7; --accent-hover:#e5e5ea; --accent-fg:#000000; --accent-soft:#38383b; --accent-border:rgba(255,255,255,.28);
   --danger:#ff453a; --danger-soft:rgba(255,69,58,.14); --danger-border:rgba(255,69,58,.4);
-  --warn:#d1d1d6; --warn-soft:#2c2c2e; --warn-border:rgba(255,255,255,.22);
-  --ok:#30d158; --ok-soft:#2c2c2e; --ok-border:rgba(255,255,255,.14);
-  --mech:#f5f5f7; --la:#c7c7cc; --am:#8e8e93; --cs:#5c5c61; --gen:#8e8e93;
+  --warn:#dcdce0; --warn-soft:#38383b; --warn-border:rgba(255,255,255,.28);
+  --ok:#30d158; --ok-soft:#38383b; --ok-border:rgba(255,255,255,.2);
+  --mech:#f5f5f7; --la:#d0d0d5; --am:#9d9da3; --cs:#6c6c72; --gen:#9d9da3;
   --shadow:none; --shadow-md:0 12px 40px rgba(0,0,0,.6);
   --header-bg:rgba(0,0,0,.78);
   --formula-bg:#000000; --formula-text:#e5e5ea;
-  --today-col:rgba(255,255,255,.035);
+  --today-col:rgba(255,255,255,.045);
   color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -62,16 +62,16 @@ body{margin:0;width:100%;max-width:100%;min-height:100dvh;
 
 /* ---------- splash ---------- */
 .app-splash-screen{position:fixed;inset:0;z-index:99999;background-color:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;user-select:none;opacity:1;transition:opacity .35s ease}
-.app-splash-screen.splash-hidden{opacity:0;pointer-events:none !important;visibility:hidden !important}
-.splash-card{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:320px;animation:splashFadeIn .32s ease-out}
-@keyframes splashFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.splash-logo-wrap{width:72px;height:72px;margin-bottom:22px;display:flex;align-items:center;justify-content:center}
-.splash-logo{width:72px;height:72px;border-radius:17px;object-fit:contain}
-.splash-title{font-size:1.4rem;font-weight:700;color:var(--text);letter-spacing:-.02em;margin:0 0 6px}
-.splash-subtitle{font-size:.85rem;font-weight:400;color:var(--muted);margin:0 0 30px}
-.splash-loader-bar{width:96px;height:2px;background:var(--line);border-radius:999px;overflow:hidden;position:relative;direction:ltr}
-.splash-loader-indicator{position:absolute;top:0;bottom:0;left:0;width:40%;background:var(--text);border-radius:999px;animation:splashSweep 1.25s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes splashSweep{0%{left:-40%;width:35%}50%{left:30%;width:55%}100%{left:100%;width:35%}}
+.app-splash-screen.splash-hidden{opacity:0;transform:scale(1.015);pointer-events:none !important;visibility:hidden !important;transition:opacity .4s ease,transform .4s ease,visibility 0s .4s}
+.splash-card{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:320px}
+.splash-ring{width:46px;height:46px;margin-bottom:26px;overflow:visible;transform:rotate(-90deg)}
+.splash-ring circle{fill:none;stroke:var(--text);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:126;stroke-dashoffset:126;animation:splashRing .85s cubic-bezier(.65,0,.35,1) .05s forwards}
+.splash-ring circle.track{stroke:var(--line);stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+@keyframes splashRing{to{stroke-dashoffset:0}}
+.splash-title{font-size:1.9rem;font-weight:600;color:var(--text);letter-spacing:-.025em;margin:0 0 8px;opacity:0;animation:splashUp .6s cubic-bezier(.16,1,.3,1) .15s forwards}
+.splash-subtitle{font-size:.88rem;font-weight:400;color:var(--muted);margin:0;opacity:0;animation:splashUp .6s cubic-bezier(.16,1,.3,1) .3s forwards}
+@keyframes splashUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.splash-ring circle{animation:none;stroke-dashoffset:0}.splash-title,.splash-subtitle{animation:none;opacity:1}}
 
 button,.btn,.pill,.q-link,.today-item,.task-item,header nav button,.group-card,.theme-toggle,.pwa-install-btn,.search-btn,.cloud-status-btn,.moodle-status-btn{user-select:none;-webkit-user-select:none}
 button,.btn,header nav button,.theme-toggle,.pwa-install-btn,.search-btn,.cloud-status-btn,.moodle-status-btn{touch-action:manipulation}
@@ -91,8 +91,11 @@ header nav{order:1}
 .header-actions{order:2}
 button.pill{border:0;font:inherit;font-size:.76rem;font-weight:500;cursor:pointer}
 button.pill:hover{background:var(--card2)}
-.theme-toggle,.pwa-install-btn,.cloud-status-btn,.moodle-status-btn,.search-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;color:var(--muted);padding:7px 10px;border-radius:9px;font:inherit;font-size:.8rem;font-weight:500;cursor:pointer;transition:background .15s,color .15s}
-.theme-toggle:hover,.cloud-status-btn:hover,.moodle-status-btn:hover,.search-btn:hover{background:var(--card2);color:var(--text)}
+.notif-btn{position:relative}
+.notif-btn.on{color:var(--text)}
+.notif-btn.on::after{content:"";position:absolute;top:6px;inset-inline-end:7px;width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--header-bg)}
+.theme-toggle,.pwa-install-btn,.cloud-status-btn,.moodle-status-btn,.search-btn,.notif-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;color:var(--muted);padding:7px 10px;border-radius:9px;font:inherit;font-size:.8rem;font-weight:500;cursor:pointer;transition:background .15s,color .15s}
+.theme-toggle:hover,.cloud-status-btn:hover,.moodle-status-btn:hover,.search-btn:hover,.notif-btn:hover{background:var(--card2);color:var(--text)}
 .pwa-install-btn{color:var(--text);font-weight:600}
 @media (min-width:681px){.pwa-install-btn{display:none !important}}
 .pwa-install-btn:hover{background:var(--card2)}
@@ -109,8 +112,8 @@ nav button{display:flex;align-items:center;gap:0;background:transparent;border:n
 nav button .nav-ico{display:none}
 nav button:hover{color:var(--text)}
 nav button.active{color:var(--text);background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
-[data-theme="dark"] nav{background:rgba(255,255,255,.1)}
-[data-theme="dark"] nav button.active{background:#636366;color:#fff;box-shadow:none}
+[data-theme="dark"] nav{background:rgba(255,255,255,.14)}
+[data-theme="dark"] nav button.active{background:#74747a;color:#fff;box-shadow:none}
 main{max-width:1120px;margin:auto;padding:28px 24px 72px}
 .view{display:none;animation:fade .25s ease}
 .view.active{display:block}
@@ -264,8 +267,8 @@ ul.clean li{margin:4px 0}
 .course-subtabs button{flex:0 0 auto;white-space:nowrap;padding:6px 14px;border-radius:8px;border:none;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;transition:background .15s,color .15s}
 .course-subtabs button:hover{color:var(--text)}
 .course-subtabs button.active{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-[data-theme="dark"] .course-subtabs{background:rgba(255,255,255,.1)}
-[data-theme="dark"] .course-subtabs button.active{background:#636366;color:#fff;box-shadow:none}
+[data-theme="dark"] .course-subtabs{background:rgba(255,255,255,.14)}
+[data-theme="dark"] .course-subtabs button.active{background:#74747a;color:#fff;box-shadow:none}
 .toggle-sec-btn{font:inherit;font-size:.78rem;background:transparent;border:0;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer;transition:.15s}
 .toggle-sec-btn:hover{color:var(--text);background:var(--card2)}
 
@@ -486,8 +489,8 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
 .loc-tabs{display:flex;gap:2px;margin:0 22px 8px;padding:2px;border-radius:10px;background:rgba(120,120,128,.12)}
 .loc-tabs button{flex:1;font:inherit;font-size:.84rem;font-weight:500;padding:6px 10px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;transition:.15s}
 .loc-tabs button.active{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-[data-theme="dark"] .loc-tabs{background:rgba(255,255,255,.1)}
-[data-theme="dark"] .loc-tabs button.active{background:#636366;color:#fff;box-shadow:none}
+[data-theme="dark"] .loc-tabs{background:rgba(255,255,255,.14)}
+[data-theme="dark"] .loc-tabs button.active{background:#74747a;color:#fff;box-shadow:none}
 .loc-map-pane[hidden]{display:none}
 .loc-map-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 22px;flex-wrap:wrap}
 .mini-link{font-size:.8rem;color:var(--text);text-decoration:underline;font-weight:500;white-space:nowrap}
@@ -516,8 +519,9 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
   header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
   .bar{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:nowrap;gap:4px}
   .header-actions{display:flex;align-items:center;justify-content:space-between;gap:0;width:100%;margin-inline-start:0}
-  .moodle-status-btn,.cloud-status-btn,.pwa-install-btn,.search-btn,.theme-toggle{padding:7px 6px;font-size:.72rem;flex-shrink:0;border-radius:8px;gap:4px}
-  .cloud-status-btn .cloud-txt{display:none}
+  .moodle-status-btn,.cloud-status-btn,.pwa-install-btn,.search-btn,.theme-toggle,.notif-btn{padding:7px 6px;font-size:.72rem;flex-shrink:0;border-radius:8px;gap:4px}
+  .cloud-status-btn .cloud-txt,.notif-btn .notif-txt{display:none}
+  .notif-btn.on::after{top:5px;inset-inline-end:4px}
   .pwa-install-btn{margin-inline:2px}
   .search-btn .s-txt,.search-btn kbd,.theme-toggle .theme-txt{display:none}
   .quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -570,8 +574,8 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
   .sched-modes{display:flex;gap:2px;background:rgba(120,120,128,.12);padding:2px;border-radius:10px}
   .sched-modes button{flex:1;border:none;background:transparent;color:var(--muted);padding:6px;border-radius:8px;font:inherit;font-size:.8rem;font-weight:500;cursor:pointer;transition:.15s}
   .sched-modes button.active{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  [data-theme="dark"] .sched-modes{background:rgba(255,255,255,.1)}
-  [data-theme="dark"] .sched-modes button.active{background:#636366;color:#fff;box-shadow:none}
+  [data-theme="dark"] .sched-modes{background:rgba(255,255,255,.14)}
+  [data-theme="dark"] .sched-modes button.active{background:#74747a;color:#fff;box-shadow:none}
   .day-pills{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
   .day-pills::-webkit-scrollbar{display:none}
   .day-pills button{flex-shrink:0;padding:4px 13px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line-strong);background:transparent;color:var(--text-sec);font:inherit;font-size:.78rem;font-weight:500;cursor:pointer;transition:.15s}
@@ -651,14 +655,9 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
 <!-- מסך טעינה (Splash Screen) -->
 <div id="appSplashScreen" class="app-splash-screen" role="progressbar" aria-label="טעינת האפליקציה">
   <div class="splash-card">
-    <div class="splash-logo-wrap">
-      <img src="icon.svg" alt="הסמסטר שלי" class="splash-logo" width="88" height="88">
-    </div>
+    <svg class="splash-ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="track" cx="23" cy="23" r="20"/><circle cx="23" cy="23" r="20"/></svg>
     <h1 class="splash-title">הסמסטר שלי</h1>
-    <p class="splash-subtitle">הנדסת חשמל · מערכת שעות · מטלות</p>
-    <div class="splash-loader-bar">
-      <div class="splash-loader-indicator"></div>
-    </div>
+    <p class="splash-subtitle">הנדסת חשמל</p>
   </div>
 </div>
 
@@ -674,6 +673,7 @@ input[type="checkbox"]:checked::after{transform:rotate(-45deg) translate(1px,-1p
       <button class="cloud-status-btn" id="cloudStatusBtn" title="סטטוס סנכרון Firebase (ענף מבודד huji_study_app)" onclick="openCloudModal()"><span class="cloud-dot" id="cloudDot"></span><span class="cloud-txt" id="cloudStatusTxt">סנכרון ענן</span></button>
       <button class="pwa-install-btn" id="pwaInstallBtn" title="התקנת אפליקציה בטלפון (PWA)" onclick="triggerPWAInstall()"><span class="pwa-txt">התקן</span></button>
       <button class="search-btn" id="searchBtn" title="חיפוש מהיר (Ctrl+K)" onclick="openSearch()"><span class="s-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><span class="s-txt">חיפוש</span> <kbd>Ctrl+K</kbd></button>
+      <button class="notif-btn" id="notifBtn" title="תזכורות למטלות" aria-label="תזכורות למטלות" onclick="toggleNotifications()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5h4"/></svg><span class="notif-txt">תזכורות</span></button>
       <button class="theme-toggle" id="themeBtn" title="החלף ערכת נושא (בהיר/כהה)" onclick="toggleTheme()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg><span class="theme-txt">מצב כהה</span></button>
     </div>
     <nav id="nav">
@@ -4652,6 +4652,129 @@ function initOfflineDetection() {
 }
 
 /* =====================================================================
+   DEADLINE REMINDERS (local notifications)
+   Fire while the app is open or running in the background; there is no push server.
+   Two reminders per open task: ~24h and ~3h before the deadline.
+   ===================================================================== */
+const NOTIF_ON_KEY = 'study_notif_on';
+const NOTIF_SENT_KEY = 'study_notif_sent';
+const NOTIF_LEADS = [
+  { id: 'd1', ms: 24 * 3600e3 },
+  { id: 'h3', ms: 3 * 3600e3 }
+];
+
+function notifSupported() { return 'Notification' in window; }
+function notifEnabled() {
+  return notifSupported() && Notification.permission === 'granted' && localStorage.getItem(NOTIF_ON_KEY) === '1';
+}
+
+function updateNotifUI() {
+  const btn = document.getElementById('notifBtn');
+  if (!btn) return;
+  const on = notifEnabled();
+  btn.classList.toggle('on', on);
+  btn.title = on ? 'תזכורות למטלות פעילות — לחיצה לכיבוי' : 'הפעלת תזכורות למטלות';
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+
+async function toggleNotifications() {
+  if (!notifSupported()) {
+    showToast('הדפדפן לא תומך בהתראות. באייפון יש להתקין את האפליקציה למסך הבית');
+    return;
+  }
+  if (notifEnabled()) {
+    localStorage.setItem(NOTIF_ON_KEY, '0');
+    updateNotifUI();
+    showToast('התזכורות כובו');
+    return;
+  }
+  if (Notification.permission === 'denied') {
+    showToast('ההתראות חסומות בהגדרות הדפדפן. יש לאפשר אותן לאתר ולנסות שוב');
+    return;
+  }
+  let perm = Notification.permission;
+  if (perm !== 'granted') {
+    try { perm = await Notification.requestPermission(); } catch (e) { perm = 'denied'; }
+  }
+  if (perm !== 'granted') {
+    updateNotifUI();
+    showToast('ההרשאה לא ניתנה, התזכורות לא הופעלו');
+    return;
+  }
+  localStorage.setItem(NOTIF_ON_KEY, '1');
+  updateNotifUI();
+  showToast('תזכורות הופעלו: התראה 24 שעות ושלוש שעות לפני מועד ההגשה');
+  checkDeadlineReminders();
+}
+
+function notifRemainingText(ms) {
+  const mins = Math.round(ms / 60000);
+  if (mins < 60) return 'בעוד פחות משעה';
+  const hrs = Math.round(ms / 3600e3);
+  if (hrs < 24) return hrs === 1 ? 'בעוד שעה' : `בעוד ${hrs} שעות`;
+  return 'מחר';
+}
+
+async function showReminder(title, body, tag) {
+  const opts = { body, tag, icon: 'icon-192.png', badge: 'favicon-32x32.png', dir: 'rtl', lang: 'he', data: { url: './index.html#dash' } };
+  try {
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) { await reg.showNotification(title, opts); return true; }
+    }
+  } catch (e) {}
+  try { new Notification(title, opts); return true; } catch (e) {}
+  return false;
+}
+
+async function checkDeadlineReminders() {
+  if (!notifEnabled()) return;
+  let sent = {};
+  try { sent = JSON.parse(localStorage.getItem(NOTIF_SENT_KEY) || '{}'); } catch (e) {}
+  const now = Date.now();
+  // forget old entries
+  for (const k of Object.keys(sent)) if (now - sent[k] > 14 * 86400e3) delete sent[k];
+
+  const due = [];
+  for (const t of getTasks()) {
+    if (t.done || !t.date) continue;
+    const dueMs = new Date(t.date + 'T' + (t.time || '23:59')).getTime();
+    if (!isFinite(dueMs) || dueMs <= now) continue;
+    // the latest lead whose moment already passed (catch-up sends only the most urgent one)
+    let hit = null;
+    for (const lead of NOTIF_LEADS) {
+      if (now >= dueMs - lead.ms) hit = lead;
+    }
+    if (!hit) continue;
+    const key = `${t.id}|${dueMs}|${hit.id}`;
+    // a later lead being sent also silences the earlier one
+    const alreadyLater = NOTIF_LEADS.slice(NOTIF_LEADS.indexOf(hit)).some(l => sent[`${t.id}|${dueMs}|${l.id}`]);
+    if (alreadyLater) continue;
+    due.push({ t, dueMs, key, remaining: dueMs - now });
+  }
+  if (!due.length) return;
+  due.sort((a, b) => a.dueMs - b.dueMs);
+
+  if (due.length > 3) {
+    const lines = due.slice(0, 3).map(d => d.t.title).join(' · ');
+    await showReminder(`${due.length} מטלות מתקרבות להגשה`, lines + (due.length > 3 ? ' ועוד' : ''), 'study-digest');
+  } else {
+    for (const d of due) {
+      const course = (COURSES[d.t.c] && COURSES[d.t.c].short) || '';
+      const when = notifRemainingText(d.remaining);
+      const time = d.t.time ? ` ב־${d.t.time}` : '';
+      await showReminder(d.t.title, `${course ? course + ' · ' : ''}הגשה ${when}${time}`, 'study-' + d.key);
+    }
+  }
+  for (const d of due) sent[d.key] = now;
+  try { localStorage.setItem(NOTIF_SENT_KEY, JSON.stringify(sent)); } catch (e) {}
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') checkDeadlineReminders();
+});
+
+/* =====================================================================
    INIT & SPLASH SCREEN
    ===================================================================== */
 const splashStartTime = Date.now();
@@ -4659,7 +4782,7 @@ function hideSplashScreen() {
   const splash = document.getElementById('appSplashScreen');
   if (!splash || splash.classList.contains('splash-hidden')) return;
   const elapsed = Date.now() - splashStartTime;
-  const minDisplayMs = 420;
+  const minDisplayMs = 900;
   const delay = Math.max(0, minDisplayMs - elapsed);
   setTimeout(() => {
     splash.classList.add('splash-hidden');
@@ -4691,6 +4814,8 @@ initTaskSwipeGestures();
 initScheduleSwipeGestures();
 initBottomSheetGestures();
 initOfflineDetection();
+updateNotifUI();
+checkDeadlineReminders();
 hideSplashScreen();
 
 const [v, c] = location.hash.slice(1).split('/');
@@ -4699,6 +4824,7 @@ setInterval(() => {
   renderDash();
   renderSemesterProgress();
   renderSchedule();
+  checkDeadlineReminders();
 }, 60000);
 window.addEventListener('resize', () => renderSchedule());
 if (location.protocol.startsWith('http') && 'serviceWorker' in navigator) {

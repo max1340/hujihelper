@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-app-v14';
+const CACHE_NAME = 'study-app-v15';
 const ASSETS = [
   './',
   './index.html',
@@ -66,6 +66,18 @@ self.addEventListener('fetch', e => {
         }
         return res;
       }).catch(() => null);
+    })
+  );
+});
+
+// Tap on a reminder: focus the open app, or open it
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const target = (e.notification.data && e.notification.data.url) || './index.html';
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      for (const c of list) if ('focus' in c) return c.focus();
+      return self.clients.openWindow(target);
     })
   );
 });
